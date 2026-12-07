@@ -890,7 +890,9 @@
           badgeText = `최대 ${formatMinsLabel(b.ivDur)} 가능`;
         }
 
-        const quotaColor = r.quotaDiff === 0 ? "var(--muted)" : "var(--danger)";
+        const quotaStyle = r.quotaDiff === 0
+          ? "background:var(--surface); color:var(--muted);"
+          : "background:var(--danger-bg); color:var(--danger);";
         const slotHtml = r.intervals.map(iv => {
           const isBest = iv === b.interval;
           return `<button class="slot-btn ${isBest ? "best" : ""}" onclick='openReserveModal(${JSON.stringify({
@@ -907,12 +909,9 @@
         }).join("");
 
         row.innerHTML = `
-          <div class="room-top">
-            <div>
-              <div class="room-name">${r.room.name}</div>
-              <div class="room-meta" style="color:${quotaColor};">정원 ${r.minQ}~${r.maxQ}명</div>
-            </div>
-            <span class="badge ${badgeClass}">${badgeText}</span>
+          <div class="room-top" style="align-items:center;">
+            <div class="room-name">${r.room.name}</div>
+            <span class="badge" style="${quotaStyle}">정원 ${r.minQ}~${r.maxQ}명</span>
           </div>
           <div class="slot-list">${slotHtml}</div>
         `;
