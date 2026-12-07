@@ -910,7 +910,7 @@
           <div class="room-top">
             <div>
               <div class="room-name">${r.room.name}</div>
-              <div class="room-meta">${r.facility.name}${r.room.floor ? " · " + r.room.floor + "층" : ""} · <span style="color:${quotaColor};">${r.minQ}~${r.maxQ}명</span></div>
+              <div class="room-meta" style="color:${quotaColor};">정원 ${r.minQ}~${r.maxQ}명</div>
             </div>
             <span class="badge ${badgeClass}">${badgeText}</span>
           </div>
