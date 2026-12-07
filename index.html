@@ -596,11 +596,15 @@
     }
 
     function handleAuthClick() {
+      if (window.AndroidBridge && window.AndroidBridge.startLogin) {
+        if (!state.user || confirm("POVIS SSO로 다시 로그인하시겠습니까?")) {
+          window.AndroidBridge.startLogin();
+        }
+        return;
+      }
       document.getElementById("manualTokenInput").value = state.token;
       const officialBtn = document.getElementById("officialLoginBtn");
-      if (officialBtn) {
-        officialBtn.classList.toggle("hidden", !(window.AndroidBridge && window.AndroidBridge.startLogin));
-      }
+      if (officialBtn) officialBtn.classList.add("hidden");
       document.getElementById("tokenModal").classList.add("open");
     }
 
