@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>POSTECH 도서관 시설 빠른 예약</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #c80150; /* POSTECH Red */
+      --primary-dark: #a0003f;
+      --primary-soft: #fde8ef;
+      --text: #1a1d23;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --ok: #0f766e;
+      --ok-bg: #ccfbf1;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.18);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+      border: none;
+      color: #fff;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border);
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 10px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 10px;
+    }
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      min-width: 0;
+    }
+    input, select {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      padding: 10px 8px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+    }
+    input:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .chip.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    .btn:active { opacity: 0.8; }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      width: 100%;
+    }
+    .btn-sm {
+      padding: 7px 11px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+    .room-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .room-card.exact {
+      border-color: var(--ok);
+      box-shadow: 0 2px 8px rgba(15, 118, 110, 0.1);
+    }
+    .room-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .room-name {
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .room-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); }
+    .badge-bad { background: var(--danger-bg); color: var(--danger); }
+    .badge-type { background: #f1f5f9; color: #334155; }
+    .timeline-bar {
+      display: flex;
+      height: 10px;
+      border-radius: 5px;
+      overflow: hidden;
+      background: #e2e8f0;
+      margin: 10px 0 6px 0;
+    }
+    .tl-seg { height: 100%; }
+    .tl-free { background: #10b981; }
+    .tl-busy { background: #ef4444; }
+    .tl-off { background: #cbd5e1; }
+    .slot-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .slot-btn {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .slot-btn.best {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .tabs {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      z-index: 30;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 10px 4px;
+      border: none;
+      background: transparent;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      box-shadow: inset 0 2px 0 var(--primary);
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 600px;
+      border-radius: 18px 18px 0 0;
+      padding: 18px 16px 24px 16px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+    .friend-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .status-text {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      padding: 16px 0;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>POSTECH 시설 빠른예약</h1>
+    <button id="userBtn" class="user-pill" onclick="handleAuthClick()">로그인 필요</button>
+  </header>
+
+  <div class="container">
+    <div id="loginBanner" class="card" style="background:var(--primary-soft); border-color:var(--primary);">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+        <div style="font-size:13px; font-weight:700; color:var(--primary-dark);">로그인이 필요합니다</div>
+        <button class="btn btn-sm" style="background:var(--primary); color:#fff;" onclick="handleAuthClick()">POVIS 로그인</button>
+      </div>
+    </div>
+
+    <!-- TAB 1: SEARCH & RESERVE -->
+    <div id="tab-search">
+      <div class="card">
+        <div class="card-title">
+          <span>조건 입력</span>
+        </div>
+
+        <div class="grid-2">
+          <label class="field">
+            예약 날짜
+            <input type="date" id="hopeDate" />
+          </label>
+          <label class="field">
+            이용자 수 (본인 포함)
+            <input type="number" id="desiredUsers" min="1" max="20" value="2" />
+          </label>
+        </div>
+
+        <div class="grid-2" style="margin-top:10px;">
+          <label class="field">
+            시작 시간
+            <input type="time" id="desiredStart" step="600" />
+          </label>
+          <label class="field">
+            종료 시간
+            <input type="time" id="desiredEnd" step="600" />
+          </label>
+        </div>
+
+        <div class="chips" id="facilityChips" style="margin-top:12px;"></div>
+
+        <button class="btn btn-primary" style="margin-top:12px;" onclick="searchAllRooms()">조회하기</button>
+      </div>
+
+      <div id="searchSummary" class="status-text hidden"></div>
+      <div id="resultsContainer"></div>
+    </div>
+
+    <!-- TAB 2: FRIENDS -->
+    <div id="tab-friends" class="hidden">
+      <div class="card">
+        <div class="card-title">자주 가는 친구 POVIS ID 저장</div>
+        <p style="font-size:12px; color:var(--muted); margin:0 0 10px 0;">
+          친구의 POVIS ID(학번/아이디)를 저장해 두면 예약 시 버튼 한 번으로 동반 이용자에 추가됩니다.
+        </p>
+        <div class="grid-2">
+          <label class="field">
+            POVIS ID
+            <input type="text" id="newFriendId" placeholder="예: honggildong" />
+          </label>
+          <label class="field">
+            별명 (선택)
+            <input type="text" id="newFriendAlias" placeholder="비워두면 자동조회" />
+          </label>
+        </div>
+        <button class="btn btn-primary" style="margin-top:10px;" onclick="addSavedFriend()">친구 추가하기</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">저장된 친구 목록</div>
+        <div id="savedFriendsList"></div>
+      </div>
+    </div>
+
+    <!-- TAB 3: MY RESERVATIONS -->
+    <div id="tab-my" class="hidden">
+      <div class="card">
+        <div class="card-title">
+          <span>내 진행 중 / 예정 예약</span>
+          <button class="btn btn-sm btn-outline" onclick="loadMyReservations()">새로고침</button>
+        </div>
+        <div id="myReservationsList" class="status-text">조회 중...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM TABS -->
+  <nav class="tabs">
+    <button class="tab-btn active" onclick="switchTab('search', this)">시설 조회/예약</button>
+    <button class="tab-btn" onclick="switchTab('friends', this)">친구 ID 관리</button>
+    <button class="tab-btn" onclick="switchTab('my', this)">내 예약</button>
+  </nav>
+
+  <!-- RESERVE MODAL -->
+  <div id="reserveModal" class="modal-backdrop" onclick="if(event.target===this) closeReserveModal()">
+    <div class="modal">
+      <div class="card-title" style="font-size:16px;">
+        <span id="modalRoomTitle">예약하기</span>
+        <button class="btn btn-sm btn-outline" onclick="closeReserveModal()">닫기</button>
+      </div>
+      <div id="modalRoomSub" style="font-size:12px; color:var(--muted); margin-bottom:12px;"></div>
+
+      <div class="grid-2">
+        <label class="field">
+          시작 시간
+          <input type="time" id="modalBeginTime" step="600" />
+        </label>
+        <label class="field">
+          종료 시간
+          <input type="time" id="modalEndTime" step="600" />
+        </label>
+      </div>
+
+      <label class="field" style="margin-top:10px;">
+        이용 목적
+        <select id="modalUseSection"></select>
+      </label>
+
+      <div style="margin-top:12px;">
+        <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:6px;">
+          동반 이용자 (<span id="modalCompanionCount">0</span>명 추가됨 / 최소 인원 <span id="modalMinQuota">1</span>명)
+        </div>
+        <div id="modalQuickFriends" class="chips" style="margin-bottom:8px;"></div>
+        <div style="display:flex; gap:6px;">
+          <input type="text" id="modalManualCompanionId" placeholder="POVIS ID 직접 입력" style="flex:1;" />
+          <button class="btn btn-sm btn-outline" onclick="addManualCompanion()">추가</button>
+        </div>
+        <div id="modalSelectedCompanions" class="chips" style="margin-top:8px;"></div>
+      </div>
+
+      <button class="btn btn-primary" style="margin-top:16px;" onclick="submitReservation()">예약 확정하기</button>
+    </div>
+  </div>
+
+  <!-- LOGIN MODAL (ID/PW + Official/Token fallback) -->
+  <div id="tokenModal" class="modal-backdrop" onclick="if(event.target===this) closeTokenModal()">
+    <div class="modal">
+      <div class="card-title">
+        <span>POSTECH 도서관 로그인</span>
+        <button class="btn btn-sm btn-outline" onclick="closeTokenModal()">닫기</button>
+      </div>
+      <form onsubmit="event.preventDefault(); loginWithCredentials();">
+        <label class="field">
+          아이디 (POVIS ID / 도서관 ID)
+          <input type="text" id="loginIdInput" placeholder="아이디 입력" autocomplete="username" />
+        </label>
+        <label class="field" style="margin-top:10px;">
+          비밀번호
+          <input type="password" id="loginPwInput" placeholder="비밀번호 입력" autocomplete="current-password" />
+        </label>
+        <button type="submit" id="loginSubmitBtn" class="btn btn-primary" style="margin-top:14px;">로그인</button>
+      </form>
+
+      <div style="margin-top:12px; display:flex; gap:8px;">
+        <button type="button" id="officialLoginBtn" class="btn btn-sm btn-outline hidden" style="flex:1;" onclick="openOfficialLogin()">공식 웹 로그인 열기</button>
+        <button type="button" class="btn btn-sm btn-danger" onclick="logoutToken()">로그아웃</button>
+      </div>
+
+      <details style="margin-top:12px; font-size:12px; color:var(--muted);">
+        <summary style="cursor:pointer;">토큰 직접 입력 (고급)</summary>
+        <div style="margin-top:8px; display:flex; gap:6px;">
+          <input type="text" id="manualTokenInput" placeholder="Pyxis-Auth-Token" style="flex:1;" />
+          <button type="button" class="btn btn-sm btn-outline" onclick="saveManualToken()">저장</button>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = "https://zzim.postech.ac.kr/smufu-api/";
+    const FACILITIES = [
+      { id: 11, name: "GSR" },
+      { id: 7, name: "PC ZONE" },
+      { id: 10, name: "MEDIA ROOM" },
+      { id: 9, name: "STUDIO & MEDIA WALL" }
+    ];
+
+    const state = {
+      token: localStorage.getItem("PYXIS_TOKEN") || "",
+      user: null,
+      selectedFacility: 11, // GSR default
+      savedFriends: JSON.parse(localStorage.getItem("SAVED_FRIENDS") || "[]"),
+      modalRoom: null,
+      modalCompanions: []
+    };
+
+    // --- Native Bridge Integration ---
+    window.onNativeToken = function(token) {
+      if (token) {
+        state.token = token;
+        localStorage.setItem("PYXIS_TOKEN", token);
+        validateToken();
+      }
+    };
+
+    function init() {
+      // Default date = today, time = next 30m ~ +2h
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const dd = String(now.getDate()).padStart(2, "0");
+      document.getElementById("hopeDate").value = `${yyyy}-${mm}-${dd}`;
+
+      const startMins = Math.ceil((now.getHours() * 60 + now.getMinutes()) / 10) * 10;
+      const endMins = Math.min(23 * 60 + 50, startMins + 120);
+      document.getElementById("desiredStart").value = minsToHHMM(startMins);
+      document.getElementById("desiredEnd").value = minsToHHMM(endMins);
+
+      renderFacilityChips();
+      renderSavedFriends();
+
+      if (window.AndroidBridge && typeof window.AndroidBridge.getToken === "function") {
+        const nativeTok = window.AndroidBridge.getToken();
+        if (nativeTok) {
+          state.token = nativeTok;
+          localStorage.setItem("PYXIS_TOKEN", nativeTok);
+        }
+      }
+
+      if (state.token) {
+        validateToken();
+      } else {
+        updateAuthUI();
+      }
+    }
+
+    function minsToHHMM(mins) {
+      const m = ((mins % 1440) + 1440) % 1440;
+      const h = String(Math.floor(m / 60)).padStart(2, "0");
+      const min = String(m % 60).padStart(2, "0");
+      return `${h}:${min}`;
+    }
+
+    function hhmmToMins(str) {
+      if (!str) return 0;
+      const clean = str.replace(":", "");
+      const h = parseInt(clean.slice(0, 2), 10);
+      const m = parseInt(clean.slice(2, 4), 10);
+      return h * 60 + m;
+    }
+
+    async function apiFetch(path, options = {}) {
+      const headers = Object.assign({}, options.headers || {});
+      if (state.token) {
+        headers["Pyxis-Auth-Token"] = state.token;
+      }
+      if (options.body && !headers["Content-Type"]) {
+        headers["Content-Type"] = "application/json";
+      }
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 10000);
+      try {
+        const res = await fetch(API_BASE + path, Object.assign({}, options, {
+          headers,
+          signal: controller.signal
+        }));
+        return await res.json();
+      } catch (err) {
+        if (err.name === "AbortError") {
+          throw new Error("도서관 서버 응답 시간 초과 (서버 상태를 확인해 주세요)");
+        }
+        throw err;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function validateToken() {
+      try {
+        const res = await apiFetch("api/validate");
+        if (res && res.success && res.data) {
+          state.user = res.data;
+        } else {
+          state.user = null;
+        }
+      } catch (e) {
+        state.user = null;
+      }
+      updateAuthUI();
+    }
+
+    function updateAuthUI() {
+      const btn = document.getElementById("userBtn");
+      const banner = document.getElementById("loginBanner");
+      if (state.user) {
+        btn.textContent = `${state.user.name || state.user.memberNo} ✓`;
+        if (banner) banner.classList.add("hidden");
+      } else {
+        btn.textContent = "로그인 필요";
+        if (banner) banner.classList.remove("hidden");
+      }
+    }
+
+    function handleAuthClick() {
+      document.getElementById("manualTokenInput").value = state.token;
+      const officialBtn = document.getElementById("officialLoginBtn");
+      if (officialBtn) {
+        officialBtn.classList.toggle("hidden", !(window.AndroidBridge && window.AndroidBridge.startLogin));
+      }
+      document.getElementById("tokenModal").classList.add("open");
+    }
+
+    function openOfficialLogin() {
+      if (window.AndroidBridge && window.AndroidBridge.startLogin) {
+        closeTokenModal();
+        window.AndroidBridge.startLogin();
+      }
+    }
+
+    async function loginWithCredentials() {
+      const loginId = document.getElementById("loginIdInput").value.trim();
+      const password = document.getElementById("loginPwInput").value;
+      if (!loginId || !password) {
+        alert("아이디와 비밀번호를 입력해 주세요.");
+        return;
+      }
+      const btn = document.getElementById("loginSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "로그인 중...";
+      try {
+        const res = await apiFetch("api/login", {
+          method: "POST",
+          body: JSON.stringify({ loginId, password, isMobile: true })
+        });
+        if (res && res.success && res.data && res.data.accessToken) {
+          state.token = res.data.accessToken;
+          state.user = res.data;
+          localStorage.setItem("PYXIS_TOKEN", state.token);
+          if (window.AndroidBridge && window.AndroidBridge.receiveSsoToken) {
+            window.AndroidBridge.receiveSsoToken(state.token);
+          }
+          updateAuthUI();
+          closeTokenModal();
+          alert(`${res.data.name || loginId}님, 로그인되었습니다.`);
+        } else {
+          alert((res && res.message) || "로그인에 실패했습니다.");
+        }
+      } catch (e) {
+        alert("로그인 요청 오류: " + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "로그인";
+      }
+    }
+
+    function closeTokenModal() {
+      document.getElementById("tokenModal").classList.remove("open");
+    }
+
+    async function saveManualToken() {
+      const t = document.getElementById("manualTokenInput").value.trim();
+      state.token = t;
+      localStorage.setItem("PYXIS_TOKEN", t);
+      await validateToken();
+      closeTokenModal();
+    }
+
+    function logoutToken() {
+      state.token = "";
+      state.user = null;
+      localStorage.removeItem("PYXIS_TOKEN");
+      if (window.AndroidBridge && typeof window.AndroidBridge.clearToken === "function") {
+        window.AndroidBridge.clearToken();
+      }
+      updateAuthUI();
+      closeTokenModal();
+    }
+
+    function renderFacilityChips() {
+      const el = document.getElementById("facilityChips");
+      el.innerHTML = "";
+      FACILITIES.forEach(f => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "chip" + (state.selectedFacility === f.id ? " active" : "");
+        chip.textContent = f.name;
+        chip.onclick = () => {
+          state.selectedFacility = f.id;
+          renderFacilityChips();
+          if (state.token && state.user) {
+            searchAllRooms();
+          }
+        };
+        el.appendChild(chip);
+      });
+    }
+
+    function switchTab(name, btn) {
+      ["search", "friends", "my"].forEach(t => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== name);
+      });
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      if (name === "my" && state.token) {
+        loadMyReservations();
+      }
+    }
+
+    // --- Core Availability & Sorting ---
+    async function searchAllRooms() {
+      if (!state.token || !state.user) {
+        alert("먼저 로그인해 주세요.");
+        handleAuthClick();
+        return;
+      }
+
+      const hopeDate = document.getElementById("hopeDate").value;
+      const desiredStart = hhmmToMins(document.getElementById("desiredStart").value);
+      const desiredEnd = hhmmToMins(document.getElementById("desiredEnd").value);
+      const desiredUsers = parseInt(document.getElementById("desiredUsers").value, 10) || 1;
+
+      if (!hopeDate || desiredEnd <= desiredStart) {
+        alert("날짜와 시작/종료 시간을 올바르게 입력해 주세요.");
+        return;
+      }
+
+      const summary = document.getElementById("searchSummary");
+      const container = document.getElementById("resultsContainer");
+      summary.classList.remove("hidden");
+      summary.textContent = "예약 현황을 조회하고 있습니다...";
+      container.innerHTML = "";
+
+      try {
+        const selected = FACILITIES.filter(f => f.id === state.selectedFacility);
+        const roomListResponses = await Promise.all(
+          selected.map(f =>
+            apiFetch(`api/mo/1/rooms?roomTypeId=${f.id}&hopeDate=${hopeDate}`).then(res => ({
+              facility: f,
+              list: (res && res.data && Array.isArray(res.data.list)) ? res.data.list : []
+            }))
+          )
+        );
+
+        const allRooms = [];
+        roomListResponses.forEach(({ facility, list }) => {
+          list.forEach(item => {
+            if (!item || !item.room) return;
+            allRooms.push({ facility, item });
+          });
+        });
+
+        const candidates = allRooms.filter(({ item }) => {
+          if (item.isSmufHoliday) return false;
+          if (item.rule && (item.rule.isReservable === false || item.rule.isReservablePatron === false)) return false;
+          if (!item.hours || item.hours.length === 0) return false;
+          return true;
+        });
+
+        summary.textContent = `${candidates.length}개 공간의 시간표를 분석 중...`;
+
+        const now = new Date();
+        const todayStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
+        const nowMins = (hopeDate === todayStr) ? (Math.ceil((now.getHours() * 60 + now.getMinutes()) / 10) * 10) : 0;
+
+        const analyzed = await Promise.all(
+          candidates.map(async ({ facility, item }) => {
+            const room = item.room;
+            const isAllDay = !!(item.rule && item.rule.isAllDayReservation);
+            const rsvRes = await apiFetch(`api/mo/rooms/${room.id}/reservations?date=${hopeDate}&isAllDayReservation=${isAllDay}`);
+            const rsvList = (rsvRes && rsvRes.data && Array.isArray(rsvRes.data.list)) ? rsvRes.data.list : [];
+
+            const intervals = computeFreeIntervals(item, rsvList, hopeDate, nowMins);
+            const bestMatch = pickBestInterval(intervals, desiredStart, desiredEnd);
+
+            const minQ = room.minQuota || 1;
+            const maxQ = room.maxQuota || 1;
+            let quotaDiff = 0;
+            if (desiredUsers < minQ) quotaDiff = minQ - desiredUsers;
+            else if (desiredUsers > maxQ) quotaDiff = desiredUsers - maxQ;
+
+            return {
+              facility,
+              item,
+              room,
+              intervals,
+              bestMatch,
+              quotaDiff,
+              minQ,
+              maxQ
+            };
+          })
+        );
+
+        const availableRooms = analyzed.filter(r => r.bestMatch !== null);
+
+        // Sort strictly by user requirements:
+        // 1. Closest available start time to desiredStart
+        // 2. Closest available end time to desiredEnd
+        // 3. Closest user count (quotaDiff), and if tied, smaller capacity (minQ, then maxQ)
+        availableRooms.sort((a, b) => {
+          if (a.bestMatch.startDiff !== b.bestMatch.startDiff) {
+            return a.bestMatch.startDiff - b.bestMatch.startDiff;
+          }
+          if (a.bestMatch.endDiff !== b.bestMatch.endDiff) {
+            return a.bestMatch.endDiff - b.bestMatch.endDiff;
+          }
+          if (a.quotaDiff !== b.quotaDiff) {
+            return a.quotaDiff - b.quotaDiff;
+          }
+          if (a.minQ !== b.minQ) {
+            return a.minQ - b.minQ;
+          }
+          return a.maxQ - b.maxQ;
+        });
+
+        summary.textContent = `예약 가능한 공간 ${availableRooms.length}개 (전체 ${allRooms.length}개 중)`;
+        renderResults(availableRooms, desiredStart, desiredEnd, hopeDate);
+      } catch (err) {
+        summary.textContent = "조회 중 오류가 발생했습니다: " + err.message;
+      }
+    }
+
+    function computeFreeIntervals(item, rsvList, hopeDate, minAllowedStart) {
+      // 10-minute slots from 00:00 (0) to 24:00 (1440) => 144 slots
+      const free = new Array(144).fill(false);
+      const h0 = item.hours[0];
+      let openStart = hhmmToMins(h0.beginTime);
+      let openEnd = hhmmToMins(h0.endTime);
+      if (openEnd <= openStart) openEnd = 1440; // e.g. 0000~0000 or overnight
+
+      for (let m = openStart; m < openEnd; m += 10) {
+        if (m >= minAllowedStart) {
+          free[Math.floor(m / 10)] = true;
+        }
+      }
+
+      // Mark existing reservations
+      rsvList.forEach(r => {
+        const code = r.roomReservationState && r.roomReservationState.code;
+        if (code && !["APPROVAL", "IN_USE", "REQUEST"].includes(code)) return;
+        const bDate = (r.beginTime || "").slice(0, 10);
+        const eDate = (r.endTime || "").slice(0, 10);
+        let bMin = 0;
+        let eMin = 1440;
+        if (bDate === hopeDate) {
+          bMin = hhmmToMins(r.beginTime.slice(11, 16));
+        } else if (bDate > hopeDate) {
+          return;
+        }
+        if (eDate === hopeDate) {
+          eMin = hhmmToMins(r.endTime.slice(11, 16));
+          if (eMin === 0) eMin = 1440;
+        } else if (eDate < hopeDate) {
+          return;
+        }
+        for (let m = Math.max(0, bMin); m < Math.min(1440, eMin); m += 10) {
+          free[Math.floor(m / 10)] = false;
+        }
+      });
+
+      // Extract contiguous free intervals
+      const intervals = [];
+      let curStart = null;
+      for (let i = 0; i < 144; i++) {
+        if (free[i] && curStart === null) {
+          curStart = i * 10;
+        } else if (!free[i] && curStart !== null) {
+          intervals.push({ start: curStart, end: i * 10 });
+          curStart = null;
+        }
+      }
+      if (curStart !== null) {
+        intervals.push({ start: curStart, end: 1440 });
+      }
+      return intervals;
+    }
+
+    function pickBestInterval(intervals, desiredStart, desiredEnd) {
+      if (!intervals.length) return null;
+      const desiredDur = desiredEnd - desiredStart;
+      let best = null;
+
+      intervals.forEach(iv => {
+        // Suggest a sub-window [s, e] inside [iv.start, iv.end] closest to [desiredStart, desiredEnd]
+        let s, e;
+        if (iv.end <= desiredStart) {
+          // Interval ends before desiredStart: take end of interval
+          e = iv.end;
+          s = Math.max(iv.start, e - desiredDur);
+        } else if (iv.start >= desiredEnd) {
+          // Interval starts after desiredEnd: take start of interval
+          s = iv.start;
+          e = Math.min(iv.end, s + desiredDur);
+        } else {
+          // Overlaps!
+          s = Math.max(iv.start, desiredStart);
+          e = Math.min(iv.end, s + desiredDur);
+          if (e < Math.min(iv.end, desiredEnd)) {
+            e = Math.min(iv.end, desiredEnd);
+          }
+        }
+        if (e <= s) return;
+
+        const startDiff = Math.abs(s - desiredStart);
+        const endDiff = Math.abs(e - desiredEnd);
+        const candidate = {
+          interval: iv,
+          suggestStart: s,
+          suggestEnd: e,
+          startDiff,
+          endDiff,
+          exact: startDiff === 0 && endDiff === 0
+        };
+
+        if (!best ||
+            candidate.startDiff < best.startDiff ||
+            (candidate.startDiff === best.startDiff && candidate.endDiff < best.endDiff)) {
+          best = candidate;
+        }
+      });
+
+      return best;
+    }
+
+    function renderResults(rooms, desiredStart, desiredEnd, hopeDate) {
+      const container = document.getElementById("resultsContainer");
+      if (!rooms.length) {
+        container.innerHTML = `<div class="card status-text">조건에 맞는 예약 가능 공간이 없습니다.</div>`;
+        return;
+      }
+
+      rooms.forEach(r => {
+        const card = document.createElement("div");
+        card.className = "room-card" + (r.bestMatch.exact ? " exact" : "");
+
+        const badgeClass = r.bestMatch.exact ? "badge-ok" : (r.bestMatch.startDiff <= 30 ? "badge-warn" : "badge-bad");
+        const badgeText = r.bestMatch.exact
+          ? "원하는 시간 정확히 가능"
+          : `추천 ${minsToHHMM(r.bestMatch.suggestStart)}~${minsToHHMM(r.bestMatch.suggestEnd)}`;
+
+        const quotaBadge = r.quotaDiff === 0
+          ? `<span class="badge badge-type">${r.minQ}~${r.maxQ}명</span>`
+          : `<span class="badge badge-bad">정원 ${r.minQ}~${r.maxQ}명</span>`;
+
+        const slotHtml = r.intervals.map(iv => {
+          const isBest = iv === r.bestMatch.interval;
+          return `<button class="slot-btn ${isBest ? "best" : ""}" onclick='openReserveModal(${JSON.stringify({
+            roomId: r.room.id,
+            roomName: r.room.name,
+            facilityName: r.facility.name,
+            roomTypeId: r.facility.id,
+            minQ: r.minQ,
+            maxQ: r.maxQ,
+            hopeDate: hopeDate,
+            begin: minsToHHMM(isBest ? r.bestMatch.suggestStart : iv.start),
+            end: minsToHHMM(isBest ? r.bestMatch.suggestEnd : Math.min(iv.end, iv.start + (desiredEnd - desiredStart)))
+          })})'>${minsToHHMM(iv.start)}~${minsToHHMM(iv.end)}</button>`;
+        }).join("");
+
+        card.innerHTML = `
+          <div class="room-top">
+            <div>
+              <div class="room-name">${r.room.name}</div>
+              <div class="room-meta">${r.facility.name} · ${r.room.floor ? r.room.floor + "층" : ""} ${quotaBadge}</div>
+            </div>
+            <span class="badge ${badgeClass}">${badgeText}</span>
+          </div>
+          <div class="slot-list">${slotHtml}</div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // --- Reserve Modal & Companions ---
+    async function openReserveModal(info) {
+      state.modalRoom = info;
+      state.modalCompanions = [];
+      document.getElementById("modalRoomTitle").textContent = `${info.roomName} 예약`;
+      document.getElementById("modalRoomSub").textContent = `${info.facilityName} · ${info.hopeDate} · 정원 ${info.minQ}~${info.maxQ}명`;
+      document.getElementById("modalBeginTime").value = info.begin;
+      document.getElementById("modalEndTime").value = info.end;
+      document.getElementById("modalMinQuota").textContent = info.minQ;
+
+      renderModalFriends();
+      renderSelectedCompanions();
+
+      // Load room use sections
+      const sel = document.getElementById("modalUseSection");
+      sel.innerHTML = `<option value="1">학습/연구 (기본)</option>`;
+      try {
+        const res = await apiFetch(`pc/room-use-sections`);
+        if (res && res.data && Array.isArray(res.data.list) && res.data.list.length > 0) {
+          sel.innerHTML = res.data.list.map(s => `<option value="${s.id}">${s.name}</option>`).join("");
+        }
+      } catch (e) {}
+
+      document.getElementById("reserveModal").classList.add("open");
+    }
+
+    function closeReserveModal() {
+      document.getElementById("reserveModal").classList.remove("open");
+    }
+
+    function renderModalFriends() {
+      const el = document.getElementById("modalQuickFriends");
+      if (!state.savedFriends.length) {
+        el.innerHTML = `<span style="font-size:11px; color:var(--muted);">저장된 친구가 없습니다. '친구 ID 관리' 탭에서 추가하세요.</span>`;
+        return;
+      }
+      el.innerHTML = "";
+      state.savedFriends.forEach(f => {
+        const added = state.modalCompanions.some(c => c.memberNo === f.memberNo);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip" + (added ? " active" : "");
+        btn.textContent = `+ ${f.name || f.memberNo} (${f.memberNo})`;
+        btn.onclick = () => toggleFriendCompanion(f);
+        el.appendChild(btn);
+      });
+    }
+
+    async function toggleFriendCompanion(friend) {
+      const idx = state.modalCompanions.findIndex(c => c.memberNo === friend.memberNo);
+      if (idx >= 0) {
+        state.modalCompanions.splice(idx, 1);
+        renderModalFriends();
+        renderSelectedCompanions();
+        return;
+      }
+      await fetchAndAddCompanion(friend.memberNo);
+    }
+
+    async function addManualCompanion() {
+      const input = document.getElementById("modalManualCompanionId");
+      const id = input.value.trim();
+      if (!id) return;
+      await fetchAndAddCompanion(id);
+      input.value = "";
+    }
+
+    async function fetchAndAddCompanion(memberNo) {
+      if (state.user && state.user.memberNo === memberNo) {
+        alert("주 예약자 본인은 동반 이용자로 추가할 수 없습니다.");
+        return;
+      }
+      if (state.modalCompanions.some(c => c.memberNo === memberNo)) {
+        return;
+      }
+      try {
+        const res = await apiFetch(`api/companions/${encodeURIComponent(memberNo)}`);
+        if (res && res.success && res.data) {
+          state.modalCompanions.push(res.data);
+          renderModalFriends();
+          renderSelectedCompanions();
+        } else {
+          alert((res && res.message) || "해당 POVIS ID를 찾을 수 없습니다.");
+        }
+      } catch (e) {
+        alert("동반자 조회 실패: " + e.message);
+      }
+    }
+
+    function renderSelectedCompanions() {
+      const el = document.getElementById("modalSelectedCompanions");
+      document.getElementById("modalCompanionCount").textContent = state.modalCompanions.length;
+      el.innerHTML = "";
+      state.modalCompanions.forEach((c, idx) => {
+        const chip = document.createElement("span");
+        chip.className = "chip active";
+        chip.textContent = `${c.name || c.memberNo} ✕`;
+        chip.onclick = () => {
+          state.modalCompanions.splice(idx, 1);
+          renderModalFriends();
+          renderSelectedCompanions();
+        };
+        el.appendChild(chip);
+      });
+    }
+
+    async function submitReservation() {
+      const info = state.modalRoom;
+      if (!info) return;
+      const beginTime = `${info.hopeDate} ${document.getElementById("modalBeginTime").value}`;
+      const endTime = `${info.hopeDate} ${document.getElementById("modalEndTime").value}`;
+      const useSection = parseInt(document.getElementById("modalUseSection").value, 10) || 1;
+      const totalUsers = 1 + state.modalCompanions.length;
+
+      if (totalUsers < info.minQ) {
+        if (!confirm(`최소 이용 인원(${info.minQ}명)보다 적습니다 (현재 ${totalUsers}명). 그래도 예약을 시도할까요?`)) {
+          return;
+        }
+      }
+
+      const payload = {
+        room: String(info.roomId),
+        beginTime,
+        endTime,
+        patronCount: state.modalCompanions.length,
+        alternativeIds: state.modalCompanions.map(c => c.alternativeId),
+        equipmentIds: [],
+        roomUseSection: useSection,
+        patronMessage: ""
+      };
+
+      try {
+        const res = await apiFetch(`api/mo/rooms/${info.roomId}/reserve`, {
+          method: "POST",
+          body: JSON.stringify(payload)
+        });
+        if (res && (res.code === "success.created" || res.success)) {
+          alert("정상적으로 예약되었습니다!");
+          closeReserveModal();
+          searchAllRooms();
+        } else {
+          alert("예약 실패: " + ((res && res.message) || JSON.stringify(res)));
+        }
+      } catch (e) {
+        alert("예약 요청 오류: " + e.message);
+      }
+    }
+
+    // --- Saved Friends Management ---
+    async function addSavedFriend() {
+      const idEl = document.getElementById("newFriendId");
+      const aliasEl = document.getElementById("newFriendAlias");
+      const memberNo = idEl.value.trim();
+      let name = aliasEl.value.trim();
+      if (!memberNo) return alert("POVIS ID를 입력해 주세요.");
+      if (state.savedFriends.some(f => f.memberNo === memberNo)) return alert("이미 저장된 친구입니다.");
+
+      if (!name && state.token) {
+        try {
+          const res = await apiFetch(`api/companions/${encodeURIComponent(memberNo)}`);
+          if (res && res.success && res.data && res.data.name) {
+            name = res.data.name;
+          }
+        } catch (e) {}
+      }
+
+      state.savedFriends.push({ memberNo, name: name || memberNo });
+      localStorage.setItem("SAVED_FRIENDS", JSON.stringify(state.savedFriends));
+      idEl.value = "";
+      aliasEl.value = "";
+      renderSavedFriends();
+    }
+
+    function removeSavedFriend(idx) {
+      state.savedFriends.splice(idx, 1);
+      localStorage.setItem("SAVED_FRIENDS", JSON.stringify(state.savedFriends));
+      renderSavedFriends();
+    }
+
+    function renderSavedFriends() {
+      const el = document.getElementById("savedFriendsList");
+      if (!state.savedFriends.length) {
+        el.innerHTML = `<div class="status-text">저장된 친구가 없습니다.</div>`;
+        return;
+      }
+      el.innerHTML = "";
+      state.savedFriends.forEach((f, idx) => {
+        const row = document.createElement("div");
+        row.className = "friend-row";
+        row.innerHTML = `
+          <div><strong>${f.name}</strong> <span style="color:var(--muted);">(${f.memberNo})</span></div>
+          <button class="btn btn-sm btn-danger" onclick="removeSavedFriend(${idx})">삭제</button>
+        `;
+        el.appendChild(row);
+      });
+    }
+
+    // --- My Reservations ---
+    async function loadMyReservations() {
+      const el = document.getElementById("myReservationsList");
+      if (!state.token) {
+        el.textContent = "로그인이 필요합니다.";
+        return;
+      }
+      el.textContent = "조회 중...";
+      try {
+        const res = await apiFetch("api/mo/room-proceeding-reservations");
+        const list = (res && res.data && Array.isArray(res.data.list)) ? res.data.list : [];
+        if (!list.length) {
+          el.textContent = "진행 중이거나 예정된 예약이 없습니다.";
+          return;
+        }
+        el.innerHTML = "";
+        list.forEach(item => {
+          const card = document.createElement("div");
+          card.className = "room-card";
+          card.innerHTML = `
+            <div class="room-top">
+              <div>
+                <div class="room-name">${item.room ? item.room.name : "시설"}</div>
+                <div class="room-meta">${item.beginTime} ~ ${item.endTime}</div>
+                <div class="room-meta">상태: ${item.roomReservationState ? item.roomReservationState.name : ""}</div>
+              </div>
+              <button class="btn btn-sm btn-danger" onclick="cancelMyReservation(${item.id})">취소</button>
+            </div>
+          `;
+          el.appendChild(card);
+        });
+      } catch (e) {
+        el.textContent = "조회 실패: " + e.message;
+      }
+    }
+
+    async function cancelMyReservation(id) {
+      if (!confirm("이 예약을 취소하시겠습니까?")) return;
+      try {
+        const res = await apiFetch(`api/mo/room-reservations/${id}`, { method: "DELETE" });
+        if (res && res.success) {
+          alert("예약이 취소되었습니다.");
+          loadMyReservations();
+        } else {
+          alert((res && res.message) || "취소 실패");
+        }
+      } catch (e) {
+        alert("취소 오류: " + e.message);
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
