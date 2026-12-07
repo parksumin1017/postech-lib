@@ -307,7 +307,6 @@
         <button class="btn btn-primary" style="margin-top:14px;" onclick="searchAllRooms()">조회하기</button>
       </div>
 
-      <div id="searchSummary" class="status-text hidden"></div>
       <div id="resultsContainer"></div>
     </div>
 
@@ -661,11 +660,8 @@
         return;
       }
 
-      const summary = document.getElementById("searchSummary");
       const container = document.getElementById("resultsContainer");
-      summary.classList.remove("hidden");
-      summary.textContent = "예약 현황을 조회하고 있습니다...";
-      container.innerHTML = "";
+      container.innerHTML = `<div class="status-text">조회 중...</div>`;
 
       try {
         const selected = FACILITIES.filter(f => f.id === state.selectedFacility);
@@ -692,8 +688,6 @@
           if (!item.hours || item.hours.length === 0) return false;
           return true;
         });
-
-        summary.textContent = `${candidates.length}개 공간의 시간표를 분석 중...`;
 
         const now = new Date();
         const todayStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
@@ -746,10 +740,9 @@
           return a.maxQ - b.maxQ;
         });
 
-        summary.textContent = `예약 가능한 공간 ${availableRooms.length}개 (전체 ${allRooms.length}개 중)`;
         renderResults(availableRooms, desiredStart, desiredEnd, hopeDate);
       } catch (err) {
-        summary.textContent = "조회 중 오류가 발생했습니다: " + err.message;
+        container.innerHTML = `<div class="status-text">조회 중 오류가 발생했습니다: ${err.message}</div>`;
       }
     }
 
@@ -864,8 +857,9 @@
 
     function renderResults(rooms, desiredStart, desiredEnd, hopeDate) {
       const container = document.getElementById("resultsContainer");
+      container.innerHTML = "";
       if (!rooms.length) {
-        container.innerHTML = `<div class="status-text">조건에 맞는 예약 가능 공간이 없습니다.</div>`;
+        container.innerHTML = `<div class="status-text">사용 가능한 공간이 없어요.</div>`;
         return;
       }
 
