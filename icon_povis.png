@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>교외 접속 제한 안내 | POSTECH</title>
+<style>
+  :root {
+    --brand: #a61955; /* rgb(166, 25, 85) */
+    --brand-dark: #851344;
+    --brand-soft: #f8ebf1;
+    --ink: #1d2230;
+    --ink-2: #4a5163;
+    --ink-3: #7a8193;
+    --line: #e4e7ee;
+    --bg: #f3f5f9;
+    --card: #ffffff;
+    --chip: #f6f7fa;
+    --ok: #1f7a4d;
+    --shadow: 0 1px 2px rgba(20, 28, 45, .05), 0 8px 28px rgba(20, 28, 45, .08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --brand: #e0669c;
+      --brand-dark: #ec8bb6;
+      --brand-soft: #361a27;
+      --ink: #eef0f5;
+      --ink-2: #c3c8d4;
+      --ink-3: #8f96a6;
+      --line: #2c3240;
+      --bg: #12151c;
+      --card: #1b1f29;
+      --chip: #232837;
+      --ok: #4cc48a;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 28px rgba(0, 0, 0, .35);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  a { color: inherit; }
+
+  /* Top bar */
+  .topbar {
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand { display: inline-flex; align-items: center; }
+  .brand img { height: 22px; width: auto; display: block; }
+  @media (max-width: 560px) { .brand img { height: 18px; } }
+  .lang {
+    display: inline-flex;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px;
+    background: var(--chip);
+  }
+  .lang button {
+    border: 0;
+    background: transparent;
+    color: var(--ink-2);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] {
+    background: var(--brand);
+    color: #fff;
+  }
+
+  main {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 28px 16px 48px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    padding: 32px;
+  }
+  @media (max-width: 560px) {
+    .card { padding: 22px 18px; border-radius: 14px; }
+  }
+
+  /* Notice header */
+  .notice-head {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .notice-icon {
+    flex: 0 0 auto;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: var(--brand-soft);
+    color: var(--brand);
+    display: grid;
+    place-items: center;
+  }
+  .eyebrow {
+    margin: 0 0 2px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: .02em;
+  }
+  h1 {
+    margin: 0;
+    font-size: 26px;
+    line-height: 1.3;
+    letter-spacing: -.01em;
+  }
+  .lead {
+    margin: 14px 0 0;
+    color: var(--ink-2);
+    font-size: 15.5px;
+  }
+
+  /* IP box */
+  .ip-box {
+    margin-top: 24px;
+    border: 1px solid var(--line);
+    background: var(--chip);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .ip-label {
+    font-size: 13px;
+    color: var(--ink-3);
+    font-weight: 600;
+  }
+  .ip-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+  .ip-value {
+    font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: .01em;
+  }
+  .ip-value.loading { color: var(--ink-3); font-size: 18px; font-weight: 500; }
+  .copy-btn {
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink-2);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .copy-btn:hover { border-color: var(--ink-3); }
+  .copy-btn.done { color: var(--ok); border-color: var(--ok); }
+  .ip-warn {
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    color: var(--brand-dark);
+    font-weight: 600;
+    font-size: 14.5px;
+  }
+  .ip-warn svg { flex: 0 0 auto; margin-top: 3px; }
+
+  /* Sections */
+  .section { margin-top: 32px; }
+  h2 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    letter-spacing: -.005em;
+  }
+  .section-desc {
+    margin: 0 0 16px;
+    color: var(--ink-2);
+    font-size: 14.5px;
+  }
+
+  .steps {
+    list-style: none;
+    margin: 0 0 18px;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+  .steps li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 14.5px;
+    color: var(--ink-2);
+  }
+  .step-num {
+    flex: 0 0 auto;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--brand);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    margin-top: 1px;
+  }
+
+  .vpn-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 560px) {
+    .vpn-actions { grid-template-columns: 1fr; }
+  }
+  .vpn-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    border-radius: 14px;
+    text-decoration: none;
+    border: 1px solid var(--line);
+    background: var(--card);
+    transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+  }
+  .vpn-btn:hover { transform: translateY(-1px); box-shadow: var(--shadow); border-color: var(--brand); }
+  .vpn-btn.primary {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+  }
+  .vpn-btn.primary:hover { background: var(--brand-dark); border-color: var(--brand-dark); }
+  .vpn-btn .ico {
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: var(--brand-soft);
+    color: var(--brand);
+  }
+  .vpn-btn.primary .ico { background: rgba(255, 255, 255, .18); color: #fff; }
+  .vpn-btn .t { display: block; font-weight: 700; font-size: 15.5px; }
+  .vpn-btn .s { display: block; font-size: 12.5px; opacity: .8; word-break: break-all; }
+  .vpn-btn .arrow { margin-left: auto; opacity: .7; flex: 0 0 auto; }
+
+  .services {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  @media (max-width: 640px) {
+    .services { grid-template-columns: 1fr; }
+  }
+  .svc {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    padding: 22px 14px 18px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--card);
+    text-decoration: none;
+    transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+  }
+  .svc:hover { transform: translateY(-1px); box-shadow: var(--shadow); border-color: var(--brand); }
+  .svc .svc-ico {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    background: #f6f7fa;
+    display: grid;
+    place-items: center;
+  }
+  .svc .svc-ico img { width: 36px; height: 36px; object-fit: contain; }
+  .svc .t { font-weight: 700; font-size: 15.5px; }
+  .svc .s { font-size: 12.5px; color: var(--ink-3); word-break: break-all; }
+  @media (max-width: 640px) {
+    .svc { flex-direction: row; text-align: left; padding: 14px 16px; }
+    .svc .svc-ico { width: 48px; height: 48px; border-radius: 12px; }
+    .svc .svc-ico img { width: 30px; height: 30px; }
+  }
+
+  .retry {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 13.5px;
+    color: var(--ink-3);
+  }
+  .retry button {
+    border: 1px solid var(--line);
+    background: var(--chip);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 600;
+    font-size: 13.5px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .retry button:hover { border-color: var(--ink-3); }
+
+  footer {
+    text-align: center;
+    color: var(--ink-3);
+    font-size: 12.5px;
+    margin-top: 24px;
+  }
+
+  /* ---- Compact layout: 한 화면에 들어오도록 세로 크기 축소 ---- */
+  body { line-height: 1.5; }
+  .topbar-inner { padding: 11px 16px; }
+  .lang button { padding: 4px 12px; font-size: 12.5px; white-space: nowrap; }
+  main { padding: 22px 16px 20px; }
+  .card { padding: 26px 30px; border-radius: 16px; }
+  .notice-head { gap: 14px; align-items: center; }
+  .notice-icon { width: 40px; height: 40px; border-radius: 11px; }
+  .notice-icon svg { width: 22px; height: 22px; }
+  .eyebrow { font-size: 12px; margin: 0; }
+  h1 { font-size: 21px; }
+  .lead { margin-top: 12px; font-size: 14px; white-space: pre-line; }
+  .ip-box { margin-top: 18px; padding: 13px 18px; border-radius: 12px; }
+  .ip-label { font-size: 12px; }
+  .ip-row { margin-top: 2px; }
+  .ip-value { font-size: 20px; }
+  .ip-value.loading { font-size: 16px; }
+  .ip-warn { margin-top: 8px; font-size: 13.5px; }
+  .section { margin-top: 24px; }
+  h2 { font-size: 16px; margin-bottom: 4px; }
+  .section-desc { margin-bottom: 12px; font-size: 13.5px; }
+  .steps { gap: 6px; margin-bottom: 14px; }
+  .steps li { font-size: 13.5px; }
+  .step-num { width: 19px; height: 19px; font-size: 11px; }
+  .vpn-actions { gap: 12px; }
+  .vpn-btn { padding: 12px 16px; gap: 12px; border-radius: 12px; }
+  .vpn-btn .ico { width: 36px; height: 36px; border-radius: 10px; }
+  .vpn-btn .ico svg { width: 22px; height: 22px; }
+  .vpn-btn .t { font-size: 14.5px; }
+  .services { gap: 12px; }
+  .svc { flex-direction: row; text-align: left; gap: 12px; padding: 13px 16px; border-radius: 12px; }
+  .svc .svc-ico { width: 40px; height: 40px; border-radius: 10px; flex: 0 0 auto; }
+  .svc .svc-ico img { width: 26px; height: 26px; }
+  .svc .t { font-size: 14.5px; }
+  footer { margin-top: 16px; font-size: 12px; }
+
+  /* 수강신청 기간 공지 */
+  .notice-box {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: var(--brand-soft);
+    border: 1px solid color-mix(in srgb, var(--brand) 25%, transparent);
+    border-left: 4px solid var(--brand);
+  }
+  .nb-body { flex: 1 1 auto; min-width: 0; }
+  .nb-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--brand);
+    font-weight: 800;
+    font-size: 14.5px;
+  }
+  .nb-head svg { flex: 0 0 auto; }
+
+  /* 접속 IP: 한 줄 컴팩트 */
+  .ip-box {
+    margin-top: 14px;
+    padding: 9px 16px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    column-gap: 18px;
+    row-gap: 4px;
+  }
+  .ip-row { margin-top: 0; gap: 8px; }
+  .ip-label { font-size: 12.5px; }
+  .ip-value { font-size: 17px; }
+  .ip-value.loading, .ip-value.fail { font-family: inherit; font-size: 14px; font-weight: 500; color: var(--ink-3); letter-spacing: 0; }
+  .copy-btn { padding: 2px 8px; font-size: 12px; }
+  .ip-warn { margin-top: 0; font-size: 13px; align-items: center; }
+  .ip-warn svg { margin-top: 0; }
+
+  /* 세로 간격 소폭 축소 */
+  .lead { margin-top: 10px; }
+  .notice-box { margin-top: 12px; padding: 12px 16px; }
+  .section { margin-top: 20px; }
+  .section-desc { margin-bottom: 10px; }
+  .steps { gap: 4px; margin-bottom: 12px; }
+
+  .topbar-inner, main { max-width: 960px; }
+  .topbar-inner { padding-top: 8px; padding-bottom: 8px; }
+  main { padding-top: 14px; padding-bottom: 14px; }
+  .card { padding-top: 20px; padding-bottom: 18px; }
+  .ip-box { margin-top: 0; margin-bottom: 16px; }
+
+  /* VPN: 안내 아래에 버튼 두 개 나란히 */
+  .vpn-grid, .svc-section {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 18px;
+    background: var(--card);
+    box-shadow: 0 1px 2px rgba(20, 28, 45, .04);
+  }
+  .vpn-grid h2, .svc-section h2 { color: var(--ink); font-weight: 700; }
+  /* 소제목: 검정 bold 통일 (아이콘만 메인 색) */
+  .nb-head { color: var(--ink); font-weight: 700; }
+  .nb-head svg { color: var(--brand); }
+  .svc-section { margin-top: 16px; }
+  @media (max-width: 560px) { .vpn-grid, .svc-section { padding: 14px; } }
+  .vpn-grid .steps { margin-bottom: 12px; }
+  .vpn-grid .vpn-btn { padding: 10px 14px; }
+
+  /* 바로가기: 제목과 설명 한 줄 */
+  .svc-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; margin-bottom: 10px; }
+  .svc-head h2, .svc-head .section-desc { margin: 0; }
+  .svc { padding: 8px 14px; align-items: center; }
+  .svc .svc-ico { width: 34px; height: 34px; border-radius: 9px; }
+  .svc .svc-ico img { width: 22px; height: 22px; }
+
+  /* 문의처 */
+  .contact {
+    margin: 16px 0 0;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 18px;
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .contact-label {
+    font-weight: 700;
+    color: var(--ink);
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--chip);
+    border: 1px solid var(--line);
+    font-size: 12px;
+  }
+  .contact-item { display: inline-flex; align-items: center; gap: 6px; }
+  .contact-item svg { color: var(--brand); flex: 0 0 auto; }
+  .contact a { text-decoration: none; }
+  .contact a:hover { color: var(--brand); text-decoration: underline; }
+  .nb-text { margin: 6px 0 0; font-size: 13.5px; color: var(--ink); }
+  .nb-sub { margin-top: 4px; color: var(--ink-2); }
+  .nb-date { color: var(--brand); font-weight: 800; }
+  .nb-em {
+    color: var(--brand);
+    font-weight: 800;
+  }
+  /* 캐시 삭제 안내: 노란색 강조 박스 */
+  .nb-sub {
+    margin-top: 8px;
+    padding: 7px 12px;
+    border-radius: 8px;
+    background: #fff3bf;
+    border: 1px solid #f2d36b;
+    color: #4a3b00;
+    font-weight: 500;
+  }
+  @media (prefers-color-scheme: dark) {
+    .nb-sub { background: #3d3412; border-color: #6b5a1e; color: #f5e6a8; }
+  }
+  .nb-link {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    text-decoration: none;
+    transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+  }
+  .nb-link:hover { transform: translateY(-1px); box-shadow: var(--shadow); border-color: var(--brand); }
+  .nb-ico {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: #f6f7fa;
+    display: grid; place-items: center;
+  }
+  .nb-ico img { width: 24px; height: 24px; object-fit: contain; }
+  .nb-link .t { display: block; font-weight: 700; font-size: 14.5px; }
+  .nb-link .s { display: block; font-size: 12px; color: var(--ink-3); }
+  .nb-link .arrow { opacity: .6; }
+  @media (max-width: 640px) {
+    .notice-box { flex-direction: column; align-items: stretch; gap: 12px; padding: 12px 14px; }
+  }
+  @media (max-width: 560px) {
+    .card { padding: 16px 14px; }
+    h1 { font-size: 19px; }
+  }
+
+  /* ---- 디바이스별 VPN 접속 ---- */
+  .dev-grid {
+    display: grid;
+    /* 카드 최소 폭(400px)이 확보될 때만 2열, 아니면 자동으로 1열 */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+    gap: 10px;
+  }
+  .dev {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+    flex-wrap: wrap;           /* 공간이 부족하면 버튼을 다음 줄로 */
+    row-gap: 8px;
+    transition: border-color .12s ease, box-shadow .12s ease;
+  }
+  .dev:hover { border-color: color-mix(in srgb, var(--brand) 45%, var(--line)); }
+  .dev.is-mine { border-color: var(--brand); box-shadow: 0 0 0 1px var(--brand) inset; }
+  .dev-ico {
+    flex: 0 0 auto;
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: grid; place-items: center;
+    background: var(--brand-soft);
+    color: var(--brand);
+  }
+  .dev-txt { flex: 1 1 150px; min-width: 0; word-break: keep-all; overflow-wrap: normal; }
+  .dev-txt .t { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-weight: 700; font-size: 14.5px; line-height: 1.3; }
+  .dev-txt .s { display: block; font-size: 12px; color: var(--ink-3); line-height: 1.35; }
+  .mine-badge {
+    font-size: 10.5px; font-weight: 700; color: #fff;
+    background: var(--brand);
+    padding: 1px 7px; border-radius: 999px;
+  }
+  .mine-badge[hidden] { display: none; }
+  .dev-acts { flex: 0 0 auto; display: flex; gap: 6px; margin-left: auto; }
+  .dev-go, .dev-help {
+    display: inline-flex; align-items: center; gap: 4px;
+    font: inherit; font-size: 13px; font-weight: 700;
+    padding: 7px 11px; border-radius: 9px;
+    white-space: nowrap; cursor: pointer; text-decoration: none;
+    transition: background .12s ease, border-color .12s ease;
+  }
+  .dev-go { background: var(--brand); color: #fff; border: 1px solid var(--brand); min-width: 96px; justify-content: center; }
+  .dev-go:hover { background: var(--brand-dark); border-color: var(--brand-dark); }
+  .dev-help { background: var(--chip); color: var(--ink); border: 1px solid var(--line); }
+  .dev-help:hover { border-color: var(--brand); color: var(--brand); }
+  .vpn-more { margin: 10px 0 0; font-size: 12.5px; color: var(--ink-3); }
+  .vpn-more a { color: var(--ink-2); font-weight: 600; }
+  .vpn-more a:hover { color: var(--brand); }
+
+  /* ---- 1페이지 요약 가이드 (모달) ---- */
+  dialog.guide {
+    border: 1px solid var(--line);
+    padding: 0;
+    border-radius: 16px;
+    width: min(700px, calc(100vw - 24px));
+    max-height: calc(100vh - 32px);
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: 0 24px 64px rgba(10, 14, 25, .35);
+  }
+  dialog.guide[open] { display: flex; flex-direction: column; }
+  dialog.guide::backdrop { background: rgba(15, 18, 28, .55); }
+  .g-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 16px 20px 8px; }
+  .g-head .eyebrow { margin: 0; }
+  .g-head h2 { margin: 0; font-size: 17px; }
+  .g-close {
+    border: 1px solid var(--line); background: var(--chip); color: var(--ink-2);
+    width: 32px; height: 32px; border-radius: 9px; cursor: pointer;
+    display: grid; place-items: center; flex: 0 0 auto;
+  }
+  .g-close:hover { color: var(--brand); border-color: var(--brand); }
+  .g-tabs { display: flex; gap: 2px; padding: 0 16px; border-bottom: 1px solid var(--line); overflow-x: auto; flex: 0 0 auto; }
+  .g-tab {
+    border: 0; background: none; font: inherit; font-size: 13.5px; font-weight: 600;
+    color: var(--ink-3); padding: 9px 10px 8px; cursor: pointer; white-space: nowrap;
+    border-bottom: 2px solid transparent; margin-bottom: -1px;
+  }
+  .g-tab:hover { color: var(--ink); }
+  .g-tab[aria-selected="true"] { color: var(--brand); border-bottom-color: var(--brand); }
+  .g-body { padding: 16px 20px 6px; overflow-y: auto; font-size: 13.5px; color: var(--ink-2); }
+  .g-panel[hidden] { display: none; }
+  .g-panel h3 { margin: 0 0 6px; font-size: 14px; color: var(--ink); display: flex; align-items: center; gap: 6px; }
+  .g-panel h3 + .g-steps { margin-top: 0; }
+  .g-panel .g-steps + h3 { margin-top: 12px; }
+  .g-tag { font-size: 11px; font-weight: 700; color: var(--brand); background: var(--brand-soft); padding: 1px 7px; border-radius: 999px; }
+  .g-steps { list-style: none; margin: 0; padding: 0; counter-reset: gs; display: grid; gap: 4px; }
+  .g-steps li { counter-increment: gs; position: relative; padding-left: 26px; }
+  .g-steps li::before {
+    content: counter(gs);
+    position: absolute; left: 0; top: 2px; width: 18px; height: 18px;
+    border-radius: 50%; background: var(--brand); color: #fff;
+    font-size: 11px; font-weight: 700; display: grid; place-items: center;
+  }
+  .g-body b { color: var(--ink); }
+  .g-body a { color: var(--brand); font-weight: 600; }
+  .g-body code {
+    font-family: ui-monospace, SFMono-Regular, Consolas, Menlo, monospace;
+    font-size: 12px; background: var(--chip); border: 1px solid var(--line);
+    padding: 0 5px; border-radius: 5px;
+  }
+  .g-tip { margin: 12px 0 0; padding: 8px 12px; border-radius: 8px; background: var(--chip); border: 1px solid var(--line); font-size: 12.5px; }
+  .g-warn { margin: 12px 0 0; padding: 8px 12px; border-radius: 8px; background: #fff3bf; border: 1px solid #f2d36b; color: #4a3b00; font-size: 12.5px; }
+  .g-warn b { color: #4a3b00; }
+  @media (prefers-color-scheme: dark) {
+    .g-warn, .g-warn b { background: #3d3412; border-color: #6b5a1e; color: #f5e6a8; }
+    .g-warn b { background: none; }
+  }
+  .g-common { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 600px) { .g-common { grid-template-columns: 1fr; } }
+  .g-box { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 12.5px; }
+  .g-box h4 { margin: 0 0 4px; font-size: 13px; color: var(--ink); }
+  .g-box ul { margin: 0; padding-left: 16px; display: grid; gap: 2px; }
+  .g-foot {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px;
+    padding: 10px 20px 14px; margin-top: 10px; border-top: 1px solid var(--line);
+    font-size: 12.5px; color: var(--ink-3); flex: 0 0 auto;
+  }
+  .g-foot a { color: var(--ink-2); font-weight: 600; text-decoration: none; }
+  .g-foot a:hover { color: var(--brand); text-decoration: underline; }
+  .g-pdf { display: inline-flex; align-items: center; gap: 5px; }
+
+  /* 아주 좁은 화면: 모든 카드를 동일하게 2줄(기기명 / 버튼)로 */
+  @media (max-width: 375px) {
+    .dev-txt { flex-basis: 100%; }
+    .dev-acts { flex: 1 1 100%; margin-left: 0; }
+    .dev-go, .dev-help { flex: 1 1 0; justify-content: center; }
+  }
+
+  /* 접이식 안내 */
+  .g-acc summary {
+    cursor: pointer; list-style: none;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-weight: 700; font-size: 13px; color: var(--ink);
+  }
+  .g-acc summary::-webkit-details-marker { display: none; }
+  .g-acc summary::after {
+    content: ""; flex: 0 0 auto; width: 7px; height: 7px;
+    border-right: 2px solid var(--ink-3); border-bottom: 2px solid var(--ink-3);
+    transform: rotate(45deg); margin: -4px 2px 0 0; transition: transform .15s ease;
+  }
+  .g-acc[open] summary::after { transform: rotate(-135deg); margin-top: 3px; }
+  .g-acc[open] summary { margin-bottom: 5px; }
+
+  /* ---- 스마트폰: 기기 카드·안내 팝업 압축 ---- */
+  @media (max-width: 640px) {
+    .dev-grid { gap: 8px; }
+    .dev { padding: 8px 10px; gap: 10px; }
+    .dev-ico { width: 30px; height: 30px; border-radius: 8px; }
+    .dev-ico svg { width: 17px; height: 17px; }
+    .dev-txt .t { font-size: 14px; }
+    .dev-txt { flex-basis: 80px; }
+    .dev-txt .s { display: none; }
+    .dev-go svg { display: none; }
+    .dev-go, .dev-help { padding: 6px 10px; font-size: 12.5px; }
+    .dev-go { min-width: 76px; }
+    dialog.guide { width: calc(100vw - 16px); max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); }
+    .g-head { padding: 12px 14px 6px; }
+    .g-head h2 { font-size: 16px; }
+    .g-tabs { padding: 0 8px; }
+    .g-tab { padding: 8px 8px 7px; font-size: 13px; }
+    .g-body { padding: 12px 14px 4px; font-size: 13px; }
+    .g-panel .g-steps + h3 { margin-top: 10px; }
+    .g-steps { gap: 3px; }
+    .g-common { margin-top: 12px; gap: 8px; }
+    .g-box { padding: 9px 12px; }
+    .g-tip, .g-warn { margin-top: 10px; }
+    .g-foot { padding: 8px 14px 10px; margin-top: 8px; font-size: 12px; }
+  }
+
+  a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--brand);
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="https://www.postech.ac.kr/" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjwhLS0gR2VuZXJhdG9yOiBBZG9iZSBJbGx1c3RyYXRvciAyNy43LjAsIFNWRyBFeHBvcnQgUGx1Zy1JbiAuIFNWRyBWZXJzaW9uOiA2LjAwIEJ1aWxkIDApICAtLT4NCjxzdmcgdmVyc2lvbj0iMS4xIiBpZD0i66CI7J207Ja0XzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIHg9IjBweCINCgkgeT0iMHB4IiB2aWV3Qm94PSIwIDAgMjg5LjIgMjQuNTUiIHN0eWxlPSJlbmFibGUtYmFja2dyb3VuZDpuZXcgMCAwIDI4OS4yIDI0LjU1OyIgeG1sOnNwYWNlPSJwcmVzZXJ2ZSI+DQo8c3R5bGUgdHlwZT0idGV4dC9jc3MiPg0KCS5zdDB7Y2xpcC1wYXRoOnVybCgjU1ZHSURfMDAwMDAwOTUzMDE5NTgyMTAwNjAwNjYwMDAwMDAwMDk5MDI2NjQ4NjE3NDg1ODQ4NzNfKTtmaWxsOiNDOTAwNUY7fQ0KPC9zdHlsZT4NCjxnPg0KCTxkZWZzPg0KCQk8cmVjdCBpZD0iU1ZHSURfMV8iIHk9IjAiIHdpZHRoPSIyODkuMiIgaGVpZ2h0PSIyNC41NSIvPg0KCTwvZGVmcz4NCgk8Y2xpcFBhdGggaWQ9IlNWR0lEXzAwMDAwMDkzMTcwNTM2MzQyOTYxNDgwOTMwMDAwMDEyOTkwMjUxOTQ2NzA4NzA4NTQxXyI+DQoJCTx1c2UgeGxpbms6aHJlZj0iI1NWR0lEXzFfIiAgc3R5bGU9Im92ZXJmbG93OnZpc2libGU7Ii8+DQoJPC9jbGlwUGF0aD4NCgk8cGF0aCBzdHlsZT0iY2xpcC1wYXRoOnVybCgjU1ZHSURfMDAwMDAwOTMxNzA1MzYzNDI5NjE0ODA5MzAwMDAwMTI5OTAyNTE5NDY3MDg3MDg1NDFfKTtmaWxsOiNDOTAwNUY7IiBkPSJNMTk0Ljg3LDkuODJoLTcuNzgNCgkJbC0xLjM5LDUuMmgxNS41NWM1LjIsMCw4LjI5LTMuNjcsOS4zOC03LjdDMjExLjcsMy4yNywyMDkuNzksMCwyMDQuNjIsMGgtMzEuMWwtNS40OCwyMC40NGMtMC42LDIuMjMsMC43Myw0LjA1LDIuOTYsNC4wNWgzMC44Mw0KCQlsMS4zOS01LjJoLTIyLjA3Yy0wLjM2LDAtMC41Ny0wLjI5LTAuNDgtMC42NWwzLjYtMTMuNDRoMTIuNjNjMS4xNywwLDEuODYsMC45NSwxLjU0LDIuMTFDMTk4LjE0LDguNDgsMTk3LjE3LDkuODIsMTk0Ljg3LDkuODIiLz4NCgk8cGF0aCBzdHlsZT0iY2xpcC1wYXRoOnVybCgjU1ZHSURfMDAwMDAwOTMxNzA1MzYzNDI5NjE0ODA5MzAwMDAwMTI5OTAyNTE5NDY3MDg3MDg1NDFfKTtmaWxsOiNDOTAwNUY7IiBkPSJNMjI1LjU5LDUuODUNCgkJYzAuMS0wLjM2LDAuNDYtMC42NCwwLjgyLTAuNjVoMjEuNTJsMS4zOS01LjJoLTM0LjMybC01LjQ0LDIwLjI3Yy0wLjYyLDIuMzIsMC44NCw0LjIyLDMuMjQsNC4yMmgyOS45NWwxLjM5LTUuMmgtMjEuMDcNCgkJYy0wLjYsMC0wLjk3LTAuNDgtMC44MS0xLjA2TDIyNS41OSw1Ljg1eiIvPg0KCTxwb2x5Z29uIHN0eWxlPSJjbGlwLXBhdGg6dXJsKCNTVkdJRF8wMDAwMDA5MzE3MDUzNjM0Mjk2MTQ4MDkzMDAwMDAxMjk5MDI1MTk0NjcwODcwODU0MV8pO2ZpbGw6I0M5MDA1RjsiIHBvaW50cz0iMjc3LjA0LDAgDQoJCTI3NC42Niw4Ljg2IDI2Mi42MSw4Ljg2IDI2NC45OSwwIDI1Mi44MywwIDI0Ni4yNywyNC40OSAyNTguNDIsMjQuNDkgMjYxLjIyLDE0LjA2IDI3My4yNywxNC4wNiAyNzAuNDcsMjQuNDkgMjgyLjY0LDI0LjQ5IA0KCQkyODkuMiwwIAkiLz4NCgk8cGF0aCBzdHlsZT0iY2xpcC1wYXRoOnVybCgjU1ZHSURfMDAwMDAwOTMxNzA1MzYzNDI5NjE0ODA5MzAwMDAwMTI5OTAyNTE5NDY3MDg3MDg1NDFfKTtmaWxsOiNDOTAwNUY7IiBkPSJNNDIuMDYsMS4yMw0KCQlDNDEuMDEsMC40NSwzOS40NiwwLDM3LjMsMEg2LjU4TDAsMjQuNDhsMTIuMTcsMEwxNy4zNSw1LjJoMTEuNmMyLjE3LDAsMi44MiwxLjQzLDIuMzQsMy4yYy0wLjQ3LDEuNzctMi4yOSwzLjItNC4wNiwzLjJoLTcuODYNCgkJbC0xLjM5LDUuMmgxNC44MmM1LjMzLDAsOS40MS0zLjc2LDEwLjY2LTguNDFDNDQuMjYsNS4zNyw0NC4wNSwyLjcxLDQyLjA2LDEuMjMiLz4NCgk8cGF0aCBzdHlsZT0iY2xpcC1wYXRoOnVybCgjU1ZHSURfMDAwMDAwOTMxNzA1MzYzNDI5NjE0ODA5MzAwMDAwMTI5OTAyNTE5NDY3MDg3MDg1NDFfKTtmaWxsOiNDOTAwNUY7IiBkPSJNODEuODEsMEg1NC45DQoJCWMtNC42MSwwLTcuMjcsMi41NS04LjI0LDYuMTZsLTMuMTQsMTEuODNjLTAuOTcsMy42MSwxLjE5LDYuNTYsNC44LDYuNTZoMjYuOTFjNC44MywwLDcuMzUtMi45NSw4LjMyLTYuNTZsMy4wNi0xMS40Mw0KCQlDODcuNTgsMi45NSw4Ni42MiwwLDgxLjgxLDAgTTc0LjIzLDcuMzlsLTIuNjIsOS43N2MtMC4zMiwxLjItMS41NywyLjE5LTIuNzcsMi4xOUg1Ny41Yy0xLjIxLDAtMS45Mi0wLjk5LTEuNi0yLjE5bDIuNjItOS43Nw0KCQljMC4zMi0xLjIsMS41Ny0yLjE5LDIuNzctMi4xOWgxMS4zNEM3NC4yOCw1LjIsNzQuNTUsNi4xOSw3NC4yMyw3LjM5Ii8+DQoJPHBvbHlnb24gc3R5bGU9ImNsaXAtcGF0aDp1cmwoI1NWR0lEXzAwMDAwMDkzMTcwNTM2MzQyOTYxNDgwOTMwMDAwMDEyOTkwMjUxOTQ2NzA4NzA4NTQxXyk7ZmlsbDojQzkwMDVGOyIgcG9pbnRzPSIxNzAuNjIsMCANCgkJMTMwLjgzLDAgMTI5LjQ0LDUuMiAxNDMuNSw1LjIgMTM4LjMyLDI0LjU1IDE1MC42NywyNC41NSAxNTUuODUsNS4yIDE2OS4yMiw1LjIgCSIvPg0KCTxwYXRoIHN0eWxlPSJjbGlwLXBhdGg6dXJsKCNTVkdJRF8wMDAwMDA5MzE3MDUzNjM0Mjk2MTQ4MDkzMDAwMDAxMjk5MDI1MTk0NjcwODcwODU0MV8pO2ZpbGw6I0M5MDA1RjsiIGQ9Ik04OS4zLDcuMzENCgkJYy0xLjA4LDQuMDQsMS4zMSw3LjMxLDUuMzUsNy4zMWgxNi42YzEuMzEsMCwyLjA4LDEuMDYsMS43MywyLjM2Yy0wLjM1LDEuMzEtMS4zMywyLjM2LTMsMi4zNkg4Ny40N2wtMS4zOSw1LjJoMjkuNDkNCgkJYzUuNDcsMCw4LjQ3LTMuMzgsOS41OS03LjU2YzEuMTItNC4xOC0wLjA0LTcuNTYtNS41NC03LjU2aC0xNi42Yy0xLjE3LDAtMS44Ni0wLjk0LTEuNTQtMi4xMWwwLjU3LTIuMTFoMjQuNjdsMS4zOS01LjJIOTEuMjYNCgkJTDg5LjMsNy4zMXoiLz4NCjwvZz4NCjwvc3ZnPg0K" alt="POSTECH"></a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set-lang="ko" aria-pressed="true">한국어</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">English</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="card">
+
+    <!-- 접속 IP (최상단) -->
+    <div class="ip-box">
+      <div class="ip-row">
+        <span class="ip-label" data-i18n="ipLabel"></span>
+        <!-- 서버에서 __CLIENT_IP__ 를 실제 접속 IP로 치환하면 그 값을 우선 사용합니다. -->
+        <span id="ip" class="ip-value loading" data-server-ip="__CLIENT_IP__"></span>
+        <button type="button" id="copyBtn" class="copy-btn" hidden data-i18n="copy"></button>
+      </div>
+      <div class="ip-warn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3l10 18H2z"/><path d="M12 10v5"/><path d="M12 18h.01"/>
+        </svg>
+        <span data-i18n="ipWarn"></span>
+      </div>
+    </div>
+
+    <!-- 안내 헤더 -->
+    <div class="notice-head">
+      <div class="notice-icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M3 12h18"/>
+          <path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/>
+          <path d="M5.6 5.6l12.8 12.8" stroke-width="2.4"/>
+        </svg>
+      </div>
+      <div>
+        <p class="eyebrow" data-i18n="eyebrow"></p>
+        <h1 data-i18n="title"></h1>
+      </div>
+    </div>
+    <p class="lead" data-i18n="lead"></p>
+
+    <!-- VPN -->
+    <section class="section vpn-grid" aria-labelledby="vpnTitle">
+      <div class="vpn-info">
+        <h2 id="vpnTitle" data-i18n="vpnTitle"></h2>
+        <p class="section-desc" data-i18n="vpnDesc"></p>
+        <ol class="steps">
+          <li><span class="step-num">1</span><span data-i18n="step1"></span></li>
+          <li><span class="step-num">2</span><span data-i18n="step2"></span></li>
+          <li><span class="step-num">3</span><span data-i18n="step3"></span></li>
+        </ol>
+      </div>
+      <div class="dev-grid">
+        <div class="dev" data-dev="pc">
+          <span class="dev-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.6"/><path d="M8 20h8"/><path d="M12 16v4"/></svg></span>
+          <span class="dev-txt">
+            <span class="t"><span data-i18n="devPc"></span><span class="mine-badge" data-i18n="mine" hidden></span></span>
+            <span class="s" data-i18n="devPcSub"></span>
+          </span>
+          <span class="dev-acts">
+            <a class="dev-go" href="https://vpn.postech.ac.kr/" target="_blank" rel="noopener"><span data-i18n="goVpn"></span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>
+            <button type="button" class="dev-help" data-guide="pc" data-i18n="guideBtnShort"></button>
+          </span>
+        </div>
+        <div class="dev" data-dev="and">
+          <span class="dev-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16a7 7 0 0 1 14 0z"/><path d="M8 9.5L6.3 6.6"/><path d="M16 9.5l1.7-2.9"/><path d="M9.5 13h.01"/><path d="M14.5 13h.01"/><path d="M5 16v2.5a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5V16"/></svg></span>
+          <span class="dev-txt">
+            <span class="t"><span data-i18n="devAnd"></span><span class="mine-badge" data-i18n="mine" hidden></span></span>
+            <span class="s" data-i18n="devAndSub"></span>
+          </span>
+          <span class="dev-acts">
+            <a class="dev-go" href="https://play.google.com/store/apps/details?id=com.f5.edge.client_ics" target="_blank" rel="noopener"><span data-i18n="goApp"></span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>
+            <button type="button" class="dev-help" data-guide="and" data-i18n="guideBtnShort"></button>
+          </span>
+        </div>
+        <div class="dev" data-dev="ios">
+          <span class="dev-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.4"/><path d="M10.5 5.5h3"/><path d="M12 18.2h.01"/></svg></span>
+          <span class="dev-txt">
+            <span class="t"><span data-i18n="devIos"></span><span class="mine-badge" data-i18n="mine" hidden></span></span>
+            <span class="s" data-i18n="devIosSub"></span>
+          </span>
+          <span class="dev-acts">
+            <a class="dev-go" href="https://apps.apple.com/kr/app/f5-access/id1354638393" target="_blank" rel="noopener"><span data-i18n="goApp"></span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>
+            <button type="button" class="dev-help" data-guide="ios" data-i18n="guideBtnShort"></button>
+          </span>
+        </div>
+        <div class="dev" data-dev="mac">
+          <span class="dev-ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="4.5" width="15" height="10.5" rx="1.4"/><path d="M2.5 18.5h19l-1.3-3.5H3.8z"/></svg></span>
+          <span class="dev-txt">
+            <span class="t"><span data-i18n="devMac"></span><span class="mine-badge" data-i18n="mine" hidden></span></span>
+            <span class="s" data-i18n="devMacSub"></span>
+          </span>
+          <span class="dev-acts">
+            <a class="dev-go" href="https://vpn.postech.ac.kr/" target="_blank" rel="noopener"><span data-i18n="goVpn"></span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a>
+            <button type="button" class="dev-help" data-guide="mac" data-i18n="guideBtnShort"></button>
+          </span>
+        </div>
+      </div>
+      <p class="vpn-more"><span data-i18n="moreGuidePre"></span><a href="https://vpn.postech.ac.kr/public/share/edge/postech_vpn_user_guide.pdf" target="_blank" rel="noopener" data-i18n="moreGuideLink"></a></p>
+    </section>
+
+    <!-- 바로가기 -->
+    <section class="section svc-section" aria-labelledby="svcTitle">
+      <div class="svc-head">
+        <h2 id="svcTitle" data-i18n="svcTitle"></h2>
+        <p class="section-desc" data-i18n="svcDesc"></p>
+      </div>
+      <div class="services">
+        <a class="svc" href="https://email.postech.ac.kr/" target="_blank" rel="noopener">
+          <span class="svc-ico"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAC0AAAAuCAYAAAC8jpA0AAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAyBpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RSZWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZVJlZiMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIENTNSBXaW5kb3dzIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOkYzQkY0RTAyRjdDODExRTk5OTg4OTBEMDA1NkQ5NzY4IiB4bXBNTTpEb2N1bWVudElEPSJ4bXAuZGlkOkYzQkY0RTAzRjdDODExRTk5OTg4OTBEMDA1NkQ5NzY4Ij4gPHhtcE1NOkRlcml2ZWRGcm9tIHN0UmVmOmluc3RhbmNlSUQ9InhtcC5paWQ6RjNCRjRFMDBGN0M4MTFFOTk5ODg5MEQwMDU2RDk3NjgiIHN0UmVmOmRvY3VtZW50SUQ9InhtcC5kaWQ6RjNCRjRFMDFGN0M4MTFFOTk5ODg5MEQwMDU2RDk3NjgiLz4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz4lQgNPAAAD7UlEQVR42syYvW7TUBTHr1ODBKgiSMCGSEcGUNINCUH6BCS8QBMWxqYbW5snaDIiBHGeIGZja7ZKCIgZEBNqJCYkBEYVMKSVOTf933Jw73XsxE5zpCsr8cf9+dz/+bgWQRCIWcY8be/Gk6I82mKBjSALdKjQeICjQ6NuLyAoh5TQQxp5nG4vhKc13uTWolEGfP/ul2femUATZB4gDxlQ2FwaXRo77HxXnbRmDSbLsuIGEAc1mZRCHXLoMFn45OUr6iL7DL3JzZd6JbBturcBD3Nz+A87ZdhGDG8KDVCTgId0v/RuTXNNm//IpezkfgyvKpNBtUawUg4+AQ8MwDIAh5lBI7pL4eXUSGGTri3R6EPv+zSKhuu7p+Ioq0BEvuXBpKQggX1cU4N+86YX5AGYaSDC6y5BSc/3mHc99lLbdNiKoXcxN09PyCw7Bv2GbSWs57kXF1S/XoR+/yswOuCzqIi7CbJL17i685IHZPEj5mOH5OUV45xbG4+LEdGbmt36sFS8+Tk3rnR/Lgbiwm/zy367Hrhv7x22TRnFRlCUs4YenT8+HlwOxJv7h2L5pyVW92xhj05f+3H1qKLp+JQ1bUOlepU29LWv1rpc0fd3j9qjc0J8vxqIT3eOxO13S+tc57+WA49Wgs+/EVYChy4hUKRcus32y1bKmUPCrT19/sIL/d9i84pLB1aT5nZJtnlWeDzWqv4r43ThuBdAIdihmzopO7vKiwsrQj7mdRCACngXuVxxedreIwReSxNcB8zB0ThVGXBRAROXH9kwZQk+yV4/GgkG7OiAjV0ewFfwpnMBR+o9ASaGug44sjXFDWsMfIClyxI4r4Cjro/sp0Pg4wenDU7Pk8E2AHB9EnCsTUCW4ABW0pPATpz7Yu1cGLiTFjjd3wCwnwQ40XZLgmPpFPg+tDgNcAeFwkeGcJLcn3iPyMDz8HhxCuAaA/aSMky1sZ0GXMqJRo9XuWmAZ9qNA7wZB5xVucqswDNBA3IdPxV4LQJYvVTfVDQyhSaQCts6Ofz7GwfHiw0A7ELHDfp/puyTmzJV9QC5iXKrwIUCZ1WugCpXRfvrYdMxmDb75GZIVVXecwO8inMdXVmm45Dl+4JJUqlAI/LVt7YhAsnVBKfLOkRtWWb5nkuqkyp0SJfjb3VRkc9a22pU0cC5EmuBYzdkuSQBRxOV4kS+BNetREQL3E9SZXNJAi6LthRykSvTwlwDzJ0MOirgsjKaYxM6P9mjmuSS0wTc7qSAyxDc4RsPZJeCEZrl1XKcgMsQXAWyC50PEFva7x6xtztzAPexM98Wx9+we3iJU9BKPwVIZFFM5fyKDlpZWSy4/RVgAN0AQKVdxl5pAAAAAElFTkSuQmCC" alt=""></span>
+          <span>
+            <span class="t" data-i18n="mail"></span>
+          </span>
+        </a>
+        <a class="svc" href="https://www.postech.ac.kr/kor/college-life/certificate_issuance.do" target="_blank" rel="noopener">
+          <span class="svc-ico"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1Ni43MyA2MCI+PGRlZnM+PHN0eWxlPi5jbHMtMXtmaWxsOiMyODJkMzM7fS5jbHMtMntmaWxsOiNmZmY7fS5jbHMtM3tmaWxsOnJnYigxNjYsIDI1LCA4NSk7fTwvc3R5bGU+PC9kZWZzPjxnIGlkPSLroIjsnbTslrRfMiIgZGF0YS1uYW1lPSLroIjsnbTslrQgMiI+PGcgaWQ9IkxheWVyXzQiIGRhdGEtbmFtZT0iTGF5ZXIgNCI+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMS4xNiw0NS4zN1Y1MGEyLDIsMCwwLDAsMS43OCwxLjg2SDU0LjE4Yy44NywwLDEuNC0uOTEsMS40LTEuNzlWNDUuMzdaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNNTQuMTgsNTNIMi45NEEzLjEzLDMuMTMsMCwwLDEsMCw1MFY0NC4yMUg1Ni43M1Y1MEEyLjc0LDIuNzQsMCwwLDEsNTQuMTgsNTNaTTIuMzEsNDYuNTJWNTBhLjk0Ljk0LDAsMCwwLC42My43SDU0LjE4Yy4wNywwLC4yNS0uMjcuMjUtLjYzVjQ2LjUyWiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTIyLjMyLDUxLjg1Yy0uMSwxLjE0LjExLDMuNjgtLjE0LDQuOTJzLS4zOCwxLjE4LTEsMS41MWMtLjM0LjE5LS45MS40NS0xLjM5LjY1aDBaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMjAuMjYsNjBsLS45Mi0yLjExYy41OC0uMjUsMS4wNS0uNDcsMS4zLS42MWwuMDgsMCwuMTgtLjExYTIuODUsMi44NSwwLDAsMCwuMTUtLjU3LDE4LDE4LDAsMCwwLC4wOS0yLjg2YzAtLjczLDAtMS40MywwLTEuOTNsMi4zLjE5YzAsLjM5LDAsMSwwLDEuNzFBMTguMjMsMTguMjMsMCwwLDEsMjMuMzEsNTdhMi42LDIuNiwwLDAsMS0xLjQ4LDIuMjVsLS4wOCwwQzIxLjM1LDU5LjUxLDIwLjcyLDU5Ljc5LDIwLjI2LDYwWiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTM2Ljg4LDU4Ljk0Yy0uNDgtLjIxLTEuMDctLjQ3LTEuNDEtLjY2LS42LS4zMy0uNzItLjM3LS45NC0xLjUxcy0uMDUtMy43MS0uMTQtNC44NVoiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0zNi40Miw2MGMtLjQ2LS4yLTEuMS0uNDktMS41LS43MWwtLjA2LDBjLS45NC0uNTItMS4yLS45Mi0xLjQ3LTIuMjZhMTguNzksMTguNzksMCwwLDEtLjE0LTMuM2MwLS42NywwLTEuMywwLTEuNjlsMi4zLS4xOWMwLC41LDAsMS4xOSwwLDEuOTFhMTcuNDEsMTcuNDEsMCwwLDAsLjEsMi44MiwzLjgxLDMuODEsMCwwLDAsLjE0LjU5bC4xOC4xMWMuMjkuMTUuNzcuMzgsMS4zNi42M1oiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik0xOC4zMSw1OC44NGgwWiIvPjxyZWN0IGNsYXNzPSJjbHMtMSIgeD0iMTguMzEiIHk9IjU3LjY5IiB3aWR0aD0iMjAuMTMiIGhlaWdodD0iMi4zMSIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTgsMTIuMDhIMi42NGExLjQ5LDEuNDksMCwwLDAtMS40OSwxLjQ5VjQ1LjRINTUuNTZWMTMuNTdhMS40OSwxLjQ5LDAsMCwwLTEuNDktMS40OUg4WiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTE5LDEuNjJIMTMuNjJhMS40NSwxLjQ1LDAsMCwwLTEuNDUsMS40NVYzNC45NEg0MC4yNmMyLjk0LDAsMjYuMzItMi4zOCw1LTYuMDlWOC40Yy0xLjg5Ljc2LjkzLS41Ny0yLjg0LS41N2wtNC02LjIxWiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTU2LjcyLDQ2LjU1SDB2LTMzYTIuNjQsMi42NCwwLDAsMSwyLjY0LTIuNjRIOHYyLjNIMi42NGEuMzQuMzQsMCwwLDAtLjMzLjM0VjQ0LjI1aDUyLjFWMTMuNTdhLjM0LjM0LDAsMCwwLS4zNC0uMzRINDguNzR2LTIuM2g1LjMzYTIuNjUsMi42NSwwLDAsMSwyLjY1LDIuNjRaIi8+PHJlY3QgY2xhc3M9ImNscy0zIiB4PSI1LjQxIiB5PSIxNi40IiB3aWR0aD0iNi43NyIgaGVpZ2h0PSIyNC42NCIvPjxyZWN0IGNsYXNzPSJjbHMtMyIgeD0iNDQuNTYiIHk9IjE2LjQiIHdpZHRoPSI2LjY5IiBoZWlnaHQ9IjI0LjY0Ii8+PHJlY3QgY2xhc3M9ImNscy0xIiB4PSI0NC4wOSIgeT0iMTEuMTIiIHdpZHRoPSIyLjMxIiBoZWlnaHQ9IjI5LjkyIi8+PHBvbHlnb24gY2xhc3M9ImNscy0xIiBwb2ludHM9IjEyLjcxIDQxLjA0IDEwLjQgNDEuMDQgMTAuNCAwIDM1Ljg2IDAgMzUuODYgMi4zMSAxMi43MSAyLjMxIDEyLjcxIDQxLjA0Ii8+PHBvbHlnb24gY2xhc3M9ImNscy0xIiBwb2ludHM9IjM3LjQ0IDguOTYgNDYuMzMgOC45NiAzNy40NCAwLjA3IDM3LjQ0IDguOTYiLz48cmVjdCBjbGFzcz0iY2xzLTEiIHg9IjE3LjIxIiB5PSIxMC45MyIgd2lkdGg9IjEyLjYzIiBoZWlnaHQ9IjIuMzEiLz48cmVjdCBjbGFzcz0iY2xzLTEiIHg9IjE3LjIxIiB5PSIxNS45NiIgd2lkdGg9IjIxLjY1IiBoZWlnaHQ9IjIuMzEiLz48cmVjdCBjbGFzcz0iY2xzLTEiIHg9IjE3LjIxIiB5PSIyMC45OCIgd2lkdGg9IjIxLjY1IiBoZWlnaHQ9IjIuMzEiLz48cmVjdCBjbGFzcz0iY2xzLTEiIHg9IjE3LjIxIiB5PSIyNi4wMSIgd2lkdGg9IjIxLjY1IiBoZWlnaHQ9IjIuMzEiLz48cmVjdCBjbGFzcz0iY2xzLTEiIHg9IjE3LjIxIiB5PSIzMS4wMyIgd2lkdGg9IjIxLjY1IiBoZWlnaHQ9IjIuMzEiLz48cmVjdCBjbGFzcz0iY2xzLTEiIHg9IjE3LjIxIiB5PSIzNi4wNiIgd2lkdGg9IjIxLjY1IiBoZWlnaHQ9IjIuMzEiLz48L2c+PC9nPjwvc3ZnPg==" alt=""></span>
+          <span>
+            <span class="t" data-i18n="cert"></span>
+          </span>
+        </a>
+        <a class="svc" href="https://113366.com/hemos" target="_blank" rel="noopener">
+          <span class="svc-ico"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2Mi45IDYwIj48ZGVmcz48c3R5bGU+LmNscy0xe2ZpbGw6cmdiKDE2NiwgMjUsIDg1KTtzdHJva2U6IzI4MmQzMztzdHJva2UtbGluZWNhcDpyb3VuZDtzdHJva2UtbGluZWpvaW46cm91bmQ7c3Ryb2tlLXdpZHRoOjIuMDdweDt9LmNscy0ye2ZpbGw6IzI4MmQzMzt9LmNscy0ze2ZpbGw6I2ZmZjt9PC9zdHlsZT48L2RlZnM+PGcgaWQ9IuugiOydtOyWtF8yIiBkYXRhLW5hbWU9IuugiOydtOyWtCAyIj48ZyBpZD0iaWNvbnMiPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTQzLjE5LDM2QTEyLjE4LDEyLjE4LDAsMSwxLDMxLDIzLjgzLDEyLjE4LDEyLjE4LDAsMCwxLDQzLjE5LDM2WiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTI3LjQyLDU5Ljg1Yy0xNC41NCwwLTIxLjkxLTUuMzgtMjEuOTEtMTZWMjQuNTdBMjEuOTMsMjEuOTMsMCwwLDEsMjcuNDIsMi42Nmg3Ljg3QTIxLjkzLDIxLjkzLDAsMCwxLDU3LjIsMjQuNTdWNDMuODRINTQuNjhWMjQuNTdBMTkuNDIsMTkuNDIsMCwwLDAsMzUuMjksNS4xN0gyNy40MkExOS40MiwxOS40MiwwLDAsMCw4LDI0LjU3VjQzLjg0YzAsOS4wOCw2LjM1LDEzLjUsMTkuNCwxMy41WiIvPjxwYXRoIGNsYXNzPSJjbHMtMyIgZD0iTTI5LjQ2LDU2LjkzYTEuODEsMS44MSwwLDAsMS0xLjgxLDEuODFIMjNhMS44MSwxLjgxLDAsMCwxLTEuODEtMS44MWgwQTEuODEsMS44MSwwLDAsMSwyMyw1NS4xMmg0LjY0YTEuODEsMS44MSwwLDAsMSwxLjgxLDEuODFaIi8+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJNMjcuNjUsNjBIMjNhMy4wNywzLjA3LDAsMCwxLDAtNi4xNGg0LjY0YTMuMDcsMy4wNywwLDAsMSwwLDYuMTRaTTIzLDU2LjM4YS41NS41NSwwLDAsMC0uNTUuNTUuNTUuNTUsMCwwLDAsLjU1LjU1aDQuNjRhLjU1LjU1LDAsMCwwLC41Ni0uNTUuNTYuNTYsMCwwLDAtLjU2LS41NVoiLz48cGF0aCBjbGFzcz0iY2xzLTMiIGQ9Ik01MywxNi41NWEyLjY2LDIuNjYsMCwwLDEtMi4yNy0xLjI4LDE3Ljg3LDE3Ljg3LDAsMCwwLTE1LjQxLTguN0gyNy40MkExNy44NiwxNy44NiwwLDAsMCwxMiwxNS4yN2EyLjY2LDIuNjYsMCwwLDEtNC41NS0yLjc1LDIzLjE3LDIzLjE3LDAsMCwxLDIwLTExLjI2aDcuODdhMjMuMTQsMjMuMTQsMCwwLDEsMjAsMTEuMjYsMi42NSwyLjY1LDAsMCwxLS45LDMuNjVBMi42LDIuNiwwLDAsMSw1MywxNi41NVoiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik01MywxNy44MWEzLjksMy45LDAsMCwxLTMuMzUtMS44OUExNi42MSwxNi42MSwwLDAsMCwzNS4yOSw3LjgzSDI3LjQyYTE2LjY0LDE2LjY0LDAsMCwwLTE0LjM0LDguMDksNCw0LDAsMCwxLTMuMzUsMS44OSwzLjkyLDMuOTIsMCwwLDEtMy4zNC01Ljk0QTI0LjM5LDI0LjM5LDAsMCwxLDI3LjQyLDBoNy44N2EyNC40MSwyNC40MSwwLDAsMSwyMSwxMS44N0EzLjkxLDMuOTEsMCwwLDEsNTUsMTcuMjQsNCw0LDAsMCwxLDUzLDE3LjgxWk0yNy40Miw1LjMxaDcuODdhMTkuMTQsMTkuMTQsMCwwLDEsMTYuNDksOS4zMSwxLjQxLDEuNDEsMCwwLDAsMS45MS40NywxLjM5LDEuMzksMCwwLDAsLjY0LS44NiwxLjQxLDEuNDEsMCwwLDAtLjE2LTEuMDZBMjEuOTIsMjEuOTIsMCwwLDAsMzUuMjksMi41MkgyNy40MkEyMS44OSwyMS44OSwwLDAsMCw4LjU0LDEzLjE3LDEuNCwxLjQsMCwwLDAsOSwxNS4wOWExLjQzLDEuNDMsMCwwLDAsMS45Mi0uNDdBMTkuMTIsMTkuMTIsMCwwLDEsMjcuNDIsNS4zMVoiLz48cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik05LjQ0LDI1Ljc1SDcuODdhNi42MSw2LjYxLDAsMCwwLTYuNjEsNi42MXY4LjE4YTYuNjEsNi42MSwwLDAsMCw2LjYxLDYuNjFIOS40NFoiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik0xMC43LDQ4LjRINy44N0E3Ljg3LDcuODcsMCwwLDEsMCw0MC41NFYzMi4zNmE3Ljg4LDcuODgsMCwwLDEsNy44Ny03Ljg3SDEwLjdaTTcuODcsMjdhNS4zNiw1LjM2LDAsMCwwLTUuMzUsNS4zNXY4LjE4YTUuMzYsNS4zNiwwLDAsMCw1LjM1LDUuMzVoLjMxVjI3WiIvPjxyZWN0IGNsYXNzPSJjbHMtMyIgeD0iNi45MiIgeT0iMjQuMTciIHdpZHRoPSI2LjkzIiBoZWlnaHQ9IjI0LjY4IiByeD0iMi4yMiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTExLjYzLDUwLjExSDkuMTRhMy40OSwzLjQ5LDAsMCwxLTMuNDgtMy40OFYyNi4zOWEzLjUsMy41LDAsMCwxLDMuNDgtMy40OGgyLjQ5YTMuNSwzLjUsMCwwLDEsMy40OCwzLjQ4VjQ2LjYzQTMuNDksMy40OSwwLDAsMSwxMS42Myw1MC4xMVpNOS4xNCwyNS40M2ExLDEsMCwwLDAtMSwxVjQ2LjYzYTEsMSwwLDAsMCwxLDFoMi40OWExLDEsMCwwLDAsMS0xVjI2LjM5YTEsMSwwLDAsMC0xLTFaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJNNTMuNDYsNDcuMjhINTVhNi42MSw2LjYxLDAsMCwwLDYuNjEtNi42MVYzMi40OUE2LjYxLDYuNjEsMCwwLDAsNTUsMjUuODhINTMuNDZaIi8+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJNNTUsNDguNTRINTIuMlYyNC42M0g1NWE3Ljg3LDcuODcsMCwwLDEsNy44Nyw3Ljg2djguMThBNy44OCw3Ljg4LDAsMCwxLDU1LDQ4LjU0Wk01NC43Miw0Nkg1NWE1LjM2LDUuMzYsMCwwLDAsNS4zNS01LjM1VjMyLjQ5QTUuMzYsNS4zNiwwLDAsMCw1NSwyNy4xNGgtLjMxWiIvPjxyZWN0IGNsYXNzPSJjbHMtMyIgeD0iNDkuMDUiIHk9IjI0LjE4IiB3aWR0aD0iNi45MiIgaGVpZ2h0PSIyNC42OCIgcng9IjIuMjIiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik01My43Niw1MC4xMUg1MS4yOGEzLjQ4LDMuNDgsMCwwLDEtMy40OC0zLjQ4VjI2LjRhMy40OCwzLjQ4LDAsMCwxLDMuNDgtMy40OGgyLjQ4YTMuNDgsMy40OCwwLDAsMSwzLjQ4LDMuNDhWNDYuNjNBMy40OCwzLjQ4LDAsMCwxLDUzLjc2LDUwLjExWk01MS4yOCwyNS40M2ExLDEsMCwwLDAtMSwxVjQ2LjYzYTEsMSwwLDAsMCwxLDFoMi40OGExLDEsMCwwLDAsMS0xVjI2LjRhMSwxLDAsMCwwLTEtMVoiLz48cmVjdCBjbGFzcz0iY2xzLTMiIHg9IjI0LjI4IiB5PSIzNC43NSIgd2lkdGg9IjIuNTUiIGhlaWdodD0iMi41MiIvPjxyZWN0IGNsYXNzPSJjbHMtMyIgeD0iMjkuNTgiIHk9IjM0Ljc1IiB3aWR0aD0iMi41NSIgaGVpZ2h0PSIyLjUyIi8+PHJlY3QgY2xhc3M9ImNscy0zIiB4PSIzNC44OCIgeT0iMzQuNzUiIHdpZHRoPSIyLjU1IiBoZWlnaHQ9IjIuNTIiLz48L2c+PC9nPjwvc3ZnPg==" alt=""></span>
+          <span>
+            <span class="t" data-i18n="remote"></span>
+          </span>
+        </a>
+      </div>
+    </section>
+    <!-- 문의처 -->
+    <div class="contact">
+      <span class="contact-label" data-i18n="contact"></span>
+      <a class="contact-item" href="mailto:hemos@postech.ac.kr">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>
+        hemos@postech.ac.kr
+      </a>
+      <span class="contact-item">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 5.6 5.6l1.4-2.3 4.5 1.8V18a2.5 2.5 0 0 1-2.5 2.5A15.5 15.5 0 0 1 2.5 6 2.5 2.5 0 0 1 5 3.5z"/></svg>
+        <span><span data-i18n="telPrefix"></span><a href="tel:+82542793512">279-3512</a>, <a href="tel:+82542793513">3513</a></span>
+      </span>
+    </div>
+  </div>
+</main>
+
+<!-- VPN 이용 가이드 1페이지 요약 -->
+<dialog class="guide" id="guide" aria-labelledby="gTitle">
+  <div class="g-head">
+    <div>
+      <p class="eyebrow" data-i18n="gEyebrow"></p>
+      <h2 id="gTitle" data-i18n="gTitle"></h2>
+    </div>
+    <button type="button" class="g-close" id="gClose" data-i18n-aria="close">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="g-tabs" role="tablist">
+    <button type="button" class="g-tab" role="tab" id="gt-pc" aria-controls="gp-pc" data-tab="pc" data-i18n="devPc"></button>
+    <button type="button" class="g-tab" role="tab" id="gt-and" aria-controls="gp-and" data-tab="and" data-i18n="devAnd"></button>
+    <button type="button" class="g-tab" role="tab" id="gt-ios" aria-controls="gp-ios" data-tab="ios" data-i18n="devIos"></button>
+    <button type="button" class="g-tab" role="tab" id="gt-mac" aria-controls="gp-mac" data-tab="mac" data-i18n="devMac"></button>
+  </div>
+  <div class="g-body">
+    <div class="g-panel" role="tabpanel" id="gp-pc" aria-labelledby="gt-pc" data-i18n-html="gPc"></div>
+    <div class="g-panel" role="tabpanel" id="gp-and" aria-labelledby="gt-and" data-i18n-html="gAnd" hidden></div>
+    <div class="g-panel" role="tabpanel" id="gp-ios" aria-labelledby="gt-ios" data-i18n-html="gIos" hidden></div>
+    <div class="g-panel" role="tabpanel" id="gp-mac" aria-labelledby="gt-mac" data-i18n-html="gMac" hidden></div>
+    <div data-i18n-html="gCommon"></div>
+  </div>
+  <div class="g-foot">
+    <a class="g-pdf" href="https://vpn.postech.ac.kr/public/share/edge/postech_vpn_user_guide.pdf" target="_blank" rel="noopener">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>
+      <span data-i18n="gPdf"></span>
+    </a>
+    <span><span data-i18n="gContact"></span> <a href="mailto:security@postech.ac.kr">security@postech.ac.kr</a> · <a href="tel:+82542793513">054-279-3513</a></span>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var I18N = {
+    ko: {
+      docTitle: "교외 접속 제한 안내 | POSTECH",
+      eyebrow: "정보보호 안내",
+      title: "교외 IP 접속 제한 안내(11월 25일에서 12월 9일까지)",
+      lead: "최근 AI를 활용한 해킹으로 교내 시스템의 피해가 확산됨에 따라,\n정보 자산 보호를 위해 교외(외부) IP에서의 직접 접속을 제한하고 있습니다.\n(제한 기간: 2026년 11월 25일 오전 10시부터 12월 9일 오전 10시까지)\n안전한 정보 환경을 위해 협조 부탁드립니다.",
+      nTitle: "2026-겨울학기 수강신청 조정 기간 POVIS 교외 접속 허용 안내",
+      nPre: "",
+      nDate: "11월 27일(금) 07:00~09:00",
+      nPost: " 겨울 학기 수강신청(경쟁) 시간에 한하여 POVIS 교외 접속을 허용할 예정입니다.",
+      nCachePre: "해당 시간에도 이 안내 페이지가 표시되는 경우, ",
+      nCacheEm: "인터넷 브라우저의 캐시를 삭제한 후",
+      nCachePost: " POVIS(povis.postech.ac.kr)로 다시 접속해 주시기 바랍니다.",
+      ipLabel: "현재 접속 IP",
+      ipLoading: "확인 중…",
+      ipUnknown: "확인할 수 없음",
+      copy: "복사",
+      copied: "복사됨",
+      ipWarn: "해당 IP는 교외 IP로 확인되어 이 서비스에 직접 접근할 수 없습니다.",
+      vpnTitle: "교외에서 접속이 필요한 경우",
+      vpnDesc: "POSTECH VPN에 연결한 후 다시 접속해 주시기 바랍니다.",
+      step1: "아래에서 사용 중인 기기를 골라 VPN에 접속하거나 F5 Access 앱을 설치합니다.",
+      step2: "PODIUM 계정(ID/PW)으로 로그인하고 2차 인증(이메일 또는 MS Authenticator)을 완료합니다. (기기별 [안내] 참고)",
+      step3: "VPN 연결 후 원래 주소로 다시 접속합니다.",
+      devPc: "PC (Windows)",
+      devPcSub: "웹 접속 · BIG-IP Edge Client",
+      devAnd: "Android",
+      devAndSub: "F5 Access 앱 · Play 스토어",
+      devIos: "iPhone / iPad",
+      devIosSub: "F5 Access 앱 · App Store",
+      devMac: "macOS",
+      devMacSub: "웹 접속 · BIG-IP Edge Client",
+      goVpn: "VPN 접속",
+      goApp: "앱 설치",
+      guideBtnShort: "안내",
+      mine: "현재 기기",
+      moreGuidePre: "상세 설명(이중인증 등록, Linux 등)은 ",
+      moreGuideLink: "전체 VPN 이용 가이드(PDF)",
+      close: "닫기",
+      gEyebrow: "VPN 이용 가이드 요약",
+      gTitle: "기기별 VPN 접속 방법",
+      gPdf: "전체 가이드(PDF) 받기",
+      gContact: "정보보안팀",
+      gPc: '<h3>방법 1. 웹 브라우저로 접속 <span class="g-tag">간편</span></h3>'
+        + '<ol class="g-steps"><li><a href="https://vpn.postech.ac.kr/" target="_blank" rel="noopener">vpn.postech.ac.kr</a> 접속</li>'
+        + '<li><b>PODIUM 계정(ID/PW)</b> 입력 후 2차 인증 방법 선택</li>'
+        + '<li>인증을 마치면 VPN 서비스 이용</li></ol>'
+        + '<h3>방법 2. 클라이언트 프로그램으로 접속</h3>'
+        + '<ol class="g-steps"><li>VPN 사이트에서 <b>Windows용 클라이언트</b>를 내려받아 설치</li>'
+        + '<li><b>BIG-IP Edge Client</b> 실행</li>'
+        + '<li>PODIUM 계정 로그인 + 2차 인증 후 연결</li></ol>'
+        + '<details class="g-tip g-acc"><summary>Linux 사용자</summary>VPN 사이트에서 Linux 클라이언트를 받아 설치한 뒤 <code>f5fpc -s</code>로 접속(hostname: https://vpn.postech.ac.kr), <code>f5fpc --i</code>로 연결 확인, <code>f5fpc -o</code>로 종료합니다.</details>',
+      gAnd: '<h3>F5 Access 앱으로 접속</h3>'
+        + '<ol class="g-steps"><li>Play 스토어에서 <b>F5 Access</b> 앱 검색 후 설치</li>'
+        + '<li>앱 실행 → VPN 서버 구성 추가 → 서버 주소에 <b>https://vpn.postech.ac.kr</b> 입력 후 저장</li>'
+        + '<li>연결을 눌러 <b>PODIUM 계정(ID/PW)</b> 로그인 + 2차 인증</li>'
+        + '<li>연결됨 상태를 확인한 뒤 원래 주소로 다시 접속</li></ol>',
+      gIos: '<h3>F5 Access 앱으로 접속</h3>'
+        + '<ol class="g-steps"><li>App Store에서 <b>F5 Access</b> 앱 검색 후 설치</li>'
+        + '<li>앱 실행 → VPN 서버 구성 추가 → 서버 주소에 <b>https://vpn.postech.ac.kr</b> 입력 후 저장 (VPN 구성 추가 요청이 뜨면 허용)</li>'
+        + '<li>연결을 눌러 <b>PODIUM 계정(ID/PW)</b> 로그인 + 2차 인증</li>'
+        + '<li>연결됨 상태를 확인한 뒤 원래 주소로 다시 접속</li></ol>',
+      gMac: '<h3>방법 1. 웹 브라우저로 접속 <span class="g-tag">간편</span></h3>'
+        + '<ol class="g-steps"><li><a href="https://vpn.postech.ac.kr/" target="_blank" rel="noopener">vpn.postech.ac.kr</a> 접속</li>'
+        + '<li><b>PODIUM 계정(ID/PW)</b> 입력 후 2차 인증 방법 선택</li>'
+        + '<li>인증을 마치면 VPN 서비스 이용</li></ol>'
+        + '<h3>방법 2. 클라이언트 프로그램으로 접속</h3>'
+        + '<ol class="g-steps"><li>VPN 사이트에서 <b>macOS용 클라이언트</b>를 내려받아 설치</li>'
+        + '<li><b>BIG-IP Edge Client</b> 실행</li>'
+        + '<li>PODIUM 계정 로그인 + 2차 인증 후 연결</li></ol>'
+        + '<p class="g-warn"><b>macOS Tahoe 이상</b>에서는 기존 VPN Agent와 호환 문제가 생길 수 있습니다. 정상 동작하지 않으면 정보보안팀에 <b>최신 VPN Agent</b>를 요청해 설치해 주세요.</p>',
+      gCommon: '<div class="g-common">'
+        + '<details class="g-box g-acc"><summary>2차 인증 (필수)</summary><ul>'
+        + '<li><b>이메일 인증</b>: 대학 메일로 받은 OTP 코드 입력</li>'
+        + '<li><b>MS Authenticator 앱</b>: 앱에 표시된 6자리 OTP 입력</li>'
+        + '<li>앱 인증은 최초 1회 등록 필요: \'앱으로 인증\' 선택 → 화면의 QR 코드를 앱(+ → 기타 계정)으로 촬영. 휴대폰에서 바로 등록할 땐 QR 팝업의 account·key를 \'코드 수동 입력\'</li>'
+        + '<li>이메일 OTP가 늦게 오면 앱 인증을 권장합니다.</li>'
+        + '</ul></details>'
+        + '<details class="g-box g-acc"><summary>접속이 안 될 때</summary><ul>'
+        + '<li>클라이언트를 삭제 후 재설치하거나, 웹 접속으로 시도</li>'
+        + '<li>VPN 홈페이지 우측 하단 <b>VPN 전용 챗봇</b> 이용</li>'
+        + '<li>QR 등록 전 창을 닫음, 인증 앱·계정 삭제, 휴대폰 교체 시 <a href="mailto:security@postech.ac.kr">security@postech.ac.kr</a>로 <b>인증 초기화</b> 요청</li>'
+        + '<li>외부 이용자·졸업생은 별도 VPN 계정 발급 신청 후 이용</li>'
+        + '</ul></details></div>',
+      svcTitle: "바로가기",
+      svcDesc: "아래 서비스는 교외에서도 바로 이용할 수 있습니다.",
+      mail: "웹메일",
+      cert: "인터넷증명",
+      remote: "PC원격지원",
+      contact: "문의",
+      telPrefix: "054-"
+    },
+    en: {
+      docTitle: "Off-Campus Access Restricted | POSTECH",
+      eyebrow: "Security Notice",
+      title: "Off-Campus IP Access Restricted (November 25 – December 9)",
+      lead: "As AI-assisted hacking increasingly spreads damage across campus systems,\nwe are restricting direct access from off-campus (external) IP addresses to protect our information assets.\n(Restriction period: Wednesday, November 25, 2026, 10:00 a.m. to Wednesday, December 9, 2026, 10:00 a.m.)\nWe kindly ask for your cooperation in maintaining a secure information environment.",
+      nTitle: "POVIS off-campus access during the 2026 Winter Session course registration adjustment period",
+      nPre: "Off-campus access to POVIS will be allowed only during Winter Session course registration (competitive) on ",
+      nDate: "Fri, Nov 27, 07:00–09:00 (KST)",
+      nPost: ".",
+      nCachePre: "If this page still appears during that time, please ",
+      nCacheEm: "clear your browser cache",
+      nCachePost: " and access POVIS (povis.postech.ac.kr) again.",
+      ipLabel: "Your IP address",
+      ipLoading: "Checking…",
+      ipUnknown: "Unavailable",
+      copy: "Copy",
+      copied: "Copied",
+      ipWarn: "This IP address has been identified as an off-campus IP and cannot access this service directly.",
+      vpnTitle: "Need access from off campus?",
+      vpnDesc: "Please connect to the POSTECH VPN and then try again.",
+      step1: "Pick your device below, then connect to the VPN or install the F5 Access app.",
+      step2: "Sign in with your PODIUM account (ID/PW) and complete two-factor authentication (email or MS Authenticator). (See [Guide] for each device.)",
+      step3: "Once connected, revisit the original address.",
+      devPc: "PC (Windows)",
+      devPcSub: "Web access · BIG-IP Edge Client",
+      devAnd: "Android",
+      devAndSub: "F5 Access app · Google Play",
+      devIos: "iPhone / iPad",
+      devIosSub: "F5 Access app · App Store",
+      devMac: "macOS",
+      devMacSub: "Web access · BIG-IP Edge Client",
+      goVpn: "Connect",
+      goApp: "Get app",
+      guideBtnShort: "Guide",
+      mine: "This device",
+      moreGuidePre: "For details (2FA registration, Linux, etc.), see the ",
+      moreGuideLink: "full VPN User Guide (PDF, Korean)",
+      close: "Close",
+      gEyebrow: "VPN User Guide — Summary",
+      gTitle: "How to connect, by device",
+      gPdf: "Download full guide (PDF, Korean)",
+      gContact: "Information Security Team",
+      gPc: '<h3>Option 1. Connect in a web browser <span class="g-tag">Easiest</span></h3>'
+        + '<ol class="g-steps"><li>Go to <a href="https://vpn.postech.ac.kr/" target="_blank" rel="noopener">vpn.postech.ac.kr</a></li>'
+        + '<li>Enter your <b>PODIUM account (ID/PW)</b> and choose a 2FA method</li>'
+        + '<li>After authenticating, use the VPN service</li></ol>'
+        + '<h3>Option 2. Connect with the client program</h3>'
+        + '<ol class="g-steps"><li>Download and install the <b>Windows client</b> from the VPN site</li>'
+        + '<li>Launch <b>BIG-IP Edge Client</b></li>'
+        + '<li>Sign in with your PODIUM account + 2FA and connect</li></ol>'
+        + '<details class="g-tip g-acc"><summary>Linux users</summary>Install the Linux client from the VPN site, then connect with <code>f5fpc -s</code> (hostname: https://vpn.postech.ac.kr), check with <code>f5fpc --i</code>, and disconnect with <code>f5fpc -o</code>.</details>',
+      gAnd: '<h3>Connect with the F5 Access app</h3>'
+        + '<ol class="g-steps"><li>Search for <b>F5 Access</b> on Google Play and install it</li>'
+        + '<li>Open the app → add a VPN server configuration → enter <b>https://vpn.postech.ac.kr</b> as the server and save</li>'
+        + '<li>Tap connect, then sign in with your <b>PODIUM account (ID/PW)</b> + 2FA</li>'
+        + '<li>Once it shows connected, revisit the original address</li></ol>',
+      gIos: '<h3>Connect with the F5 Access app</h3>'
+        + '<ol class="g-steps"><li>Search for <b>F5 Access</b> on the App Store and install it</li>'
+        + '<li>Open the app → add a VPN server configuration → enter <b>https://vpn.postech.ac.kr</b> as the server and save (allow the "Add VPN Configurations" prompt)</li>'
+        + '<li>Tap connect, then sign in with your <b>PODIUM account (ID/PW)</b> + 2FA</li>'
+        + '<li>Once it shows connected, revisit the original address</li></ol>',
+      gMac: '<h3>Option 1. Connect in a web browser <span class="g-tag">Easiest</span></h3>'
+        + '<ol class="g-steps"><li>Go to <a href="https://vpn.postech.ac.kr/" target="_blank" rel="noopener">vpn.postech.ac.kr</a></li>'
+        + '<li>Enter your <b>PODIUM account (ID/PW)</b> and choose a 2FA method</li>'
+        + '<li>After authenticating, use the VPN service</li></ol>'
+        + '<h3>Option 2. Connect with the client program</h3>'
+        + '<ol class="g-steps"><li>Download and install the <b>macOS client</b> from the VPN site</li>'
+        + '<li>Launch <b>BIG-IP Edge Client</b></li>'
+        + '<li>Sign in with your PODIUM account + 2FA and connect</li></ol>'
+        + '<p class="g-warn">On <b>macOS Tahoe or later</b>, the existing VPN Agent may have compatibility issues. If the VPN does not work, ask the Information Security Team for the <b>latest VPN Agent</b>.</p>',
+      gCommon: '<div class="g-common">'
+        + '<details class="g-box g-acc"><summary>Two-factor authentication (required)</summary><ul>'
+        + '<li><b>Email</b>: enter the OTP code sent to your university email</li>'
+        + '<li><b>MS Authenticator app</b>: enter the 6-digit OTP shown in the app</li>'
+        + '<li>The app must be registered once: choose "Authenticate with app" → scan the on-screen QR code in the app (+ → Other account). On a phone, use "Enter code manually" with the account/key from the QR pop-up</li>'
+        + '<li>If email OTPs arrive late, use the app instead.</li>'
+        + '</ul></details>'
+        + '<details class="g-box g-acc"><summary>If you cannot connect</summary><ul>'
+        + '<li>Reinstall the client, or try connecting via the website</li>'
+        + '<li>Use the <b>VPN chatbot</b> at the bottom right of the VPN homepage</li>'
+        + '<li>Closed the QR screen before registering, deleted the app/account, or changed phones? Email <a href="mailto:security@postech.ac.kr">security@postech.ac.kr</a> to <b>reset your 2FA</b></li>'
+        + '<li>External users and alumni must apply for a separate VPN account</li>'
+        + '</ul></details></div>',
+      svcTitle: "Quick Links",
+      svcDesc: "The following services can be used directly from off campus.",
+      mail: "Webmail",
+      cert: "Certificate Issuance",
+      remote: "Remote PC Support",
+      contact: "Contact",
+      telPrefix: "+82-54-"
+    }
+  };
+
+  var STORE_KEY = "postech-offcampus-lang";
+  var current = "ko";
+  var ipEl = document.getElementById("ip");
+  var copyBtn = document.getElementById("copyBtn");
+  var ipState = "loading"; // loading | ok | fail
+
+  function storeGet() { try { return localStorage.getItem(STORE_KEY); } catch (e) { return null; } }
+  function storeSet(v) { try { localStorage.setItem(STORE_KEY, v); } catch (e) {} }
+
+  function renderIpText() {
+    var t = I18N[current];
+    if (ipState === "loading") ipEl.textContent = t.ipLoading;
+    else if (ipState === "fail") ipEl.textContent = t.ipUnknown;
+  }
+
+  function applyLang(lang) {
+    if (!I18N[lang]) lang = "ko";
+    current = lang;
+    var t = I18N[lang];
+    document.documentElement.lang = lang;
+    document.title = t.docTitle;
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < nodes.length; i++) {
+      var key = nodes[i].getAttribute("data-i18n");
+      if (t[key] != null) nodes[i].textContent = t[key];
+    }
+    var hnodes = document.querySelectorAll("[data-i18n-html]");
+    for (var h = 0; h < hnodes.length; h++) {
+      var hk = hnodes[h].getAttribute("data-i18n-html");
+      if (t[hk] != null) hnodes[h].innerHTML = t[hk];
+    }
+    var anodes = document.querySelectorAll("[data-i18n-aria]");
+    for (var a = 0; a < anodes.length; a++) {
+      var ak = anodes[a].getAttribute("data-i18n-aria");
+      if (t[ak] != null) { anodes[a].setAttribute("aria-label", t[ak]); anodes[a].title = t[ak]; }
+    }
+    var btns = document.querySelectorAll("[data-set-lang]");
+    for (var j = 0; j < btns.length; j++) {
+      btns[j].setAttribute("aria-pressed", btns[j].getAttribute("data-set-lang") === lang ? "true" : "false");
+    }
+    renderIpText();
+    syncAccordions();
+  }
+
+  function syncAccordions() {
+    var wide = !window.matchMedia || window.matchMedia("(min-width: 641px)").matches;
+    var acc = document.querySelectorAll(".g-acc");
+    for (var i = 0; i < acc.length; i++) acc[i].open = wide;
+  }
+
+  // 초기 언어: ?lang= > 저장값 > 브라우저 언어
+  function initialLang() {
+    var m = /[?&]lang=(ko|en)\b/i.exec(location.search);
+    if (m) return m[1].toLowerCase();
+    var saved = storeGet();
+    if (saved === "ko" || saved === "en") return saved;
+    var nav = (navigator.language || "ko").toLowerCase();
+    return nav.indexOf("ko") === 0 ? "ko" : "en";
+  }
+
+  document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var l = b.getAttribute("data-set-lang");
+      storeSet(l);
+      applyLang(l);
+    });
+  });
+
+  function showIp(ip) {
+    ipState = "ok";
+    ipEl.classList.remove("loading");
+    ipEl.textContent = ip;
+    copyBtn.hidden = false;
+  }
+
+  function isValidIp(s) {
+    return typeof s === "string" &&
+      (/^\d{1,3}(\.\d{1,3}){3}$/.test(s) || (/^[0-9a-f:]+$/i.test(s) && s.indexOf(":") !== -1));
+  }
+
+  function fetchJson(url, ms) {
+    return new Promise(function (resolve, reject) {
+      var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); reject(new Error("timeout")); }, ms);
+      fetch(url, { cache: "no-store", signal: ctrl ? ctrl.signal : undefined })
+        .then(function (r) { return r.json(); })
+        .then(function (d) { clearTimeout(timer); resolve(d); })
+        .catch(function (e) { clearTimeout(timer); reject(e); });
+    });
+  }
+
+  function loadIp() {
+    // 1) 서버가 치환해 준 실제 접속 IP (예: nginx sub_filter '__CLIENT_IP__' $remote_addr)
+    var serverIp = (ipEl.getAttribute("data-server-ip") || "").trim();
+    if (isValidIp(serverIp)) { showIp(serverIp); return; }
+
+    // 2) 외부 조회 API (IPv4 우선 → IPv6 포함)
+    var sources = ["https://api.ipify.org?format=json", "https://api64.ipify.org?format=json"];
+    (function next(i) {
+      if (i >= sources.length) { ipState = "fail"; ipEl.classList.remove("loading"); ipEl.classList.add("fail"); renderIpText(); return; }
+      fetchJson(sources[i], 4000)
+        .then(function (d) { if (d && isValidIp(d.ip)) showIp(d.ip); else next(i + 1); })
+        .catch(function () { next(i + 1); });
+    })(0);
+  }
+
+  copyBtn.addEventListener("click", function () {
+    var text = ipEl.textContent;
+    var done = function () {
+      copyBtn.textContent = I18N[current].copied;
+      copyBtn.classList.add("done");
+      setTimeout(function () {
+        copyBtn.textContent = I18N[current].copy;
+        copyBtn.classList.remove("done");
+      }, 1500);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, function () {});
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  });
+
+  // ---- 기기 자동 감지: 현재 기기 카드 강조 ----
+  function detectDevice() {
+    var ua = navigator.userAgent || "";
+    var pf = navigator.platform || "";
+    if (/android/i.test(ua)) return "and";
+    if (/iPhone|iPad|iPod/i.test(ua) || (pf === "MacIntel" && navigator.maxTouchPoints > 1)) return "ios";
+    if (/Mac/i.test(pf) || /Macintosh/i.test(ua)) return "mac";
+    if (/Win/i.test(pf) || /Windows/i.test(ua)) return "pc";
+    return null;
+  }
+  var myDev = detectDevice();
+  if (myDev) {
+    var card = document.querySelector('.dev[data-dev="' + myDev + '"]');
+    if (card) {
+      card.classList.add("is-mine");
+      var badge = card.querySelector(".mine-badge");
+      if (badge) badge.hidden = false;
+    }
+  }
+
+  // ---- 기기별 안내 (1페이지 요약 모달) ----
+  var dlg = document.getElementById("guide");
+  var tabs = dlg.querySelectorAll(".g-tab");
+  function selectTab(dev) {
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute("data-tab") === dev;
+      tabs[i].setAttribute("aria-selected", on ? "true" : "false");
+      tabs[i].tabIndex = on ? 0 : -1;
+      document.getElementById(tabs[i].getAttribute("aria-controls")).hidden = !on;
+    }
+    dlg.querySelector(".g-body").scrollTop = 0;
+  }
+  function openGuide(dev) {
+    selectTab(dev || myDev || "pc");
+    syncAccordions();
+    if (typeof dlg.showModal === "function") dlg.showModal();
+    else dlg.setAttribute("open", "");
+  }
+  function closeGuide() {
+    if (typeof dlg.close === "function") dlg.close();
+    else dlg.removeAttribute("open");
+  }
+  document.querySelectorAll("[data-guide]").forEach(function (b) {
+    b.addEventListener("click", function () { openGuide(b.getAttribute("data-guide")); });
+  });
+  Array.prototype.forEach.call(tabs, function (tb, idx) {
+    tb.addEventListener("click", function () { selectTab(tb.getAttribute("data-tab")); });
+    tb.addEventListener("keydown", function (e) {
+      var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (!d) return;
+      var n = tabs[(idx + d + tabs.length) % tabs.length];
+      selectTab(n.getAttribute("data-tab")); n.focus(); e.preventDefault();
+    });
+  });
+  document.getElementById("gClose").addEventListener("click", closeGuide);
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) closeGuide(); });
+
+  applyLang(initialLang());
+  loadIp();
+})();
+</script>
+</body>
+</html>
